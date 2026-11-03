@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import { Anton, DM_Sans, JetBrains_Mono, Permanent_Marker } from "next/font/google";
+import { BootScreen } from "@/components/layout/BootScreen";
+import { PageWrapper } from "@/components/layout/PageWrapper";
+import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { createSiteMetadata } from "@/lib/seo";
+import { stickerAssetSrc } from "@/lib/sticker-asset";
+import "./globals.css";
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const marker = Permanent_Marker({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-marker",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = createSiteMetadata();
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${anton.variable} ${marker.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <JsonLd />
+        <link rel="preload" as="image" href={stickerAssetSrc()} />
+      </head>
+      {/* Extensions such as Grammarly inject attributes on body before hydration. */}
+      <body suppressHydrationWarning>
+        <GoogleAnalytics />
+        <BootScreen>
+          <PageWrapper>{children}</PageWrapper>
+        </BootScreen>
+        <div className="grain-overlay" aria-hidden />
+      </body>
+    </html>
+  );
+}
