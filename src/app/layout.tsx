@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, DM_Sans, JetBrains_Mono, Permanent_Marker } from "next/font/google";
+import localFont from "next/font/local";
 import { BootScreen } from "@/components/layout/BootScreen";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
@@ -7,6 +8,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { createSiteMetadata } from "@/lib/seo";
 import { stickerAssetSrc } from "@/lib/sticker-asset";
 import "./globals.css";
+
+const anandaBlack = localFont({
+  src: "../fonts/AnandaBlackPersonalUseRegular-rg9Rx.ttf",
+  variable: "--font-ananda",
+  display: "swap",
+});
 
 const anton = Anton({
   subsets: ["latin"],
@@ -46,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${marker.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${anandaBlack.variable} ${anton.variable} ${marker.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

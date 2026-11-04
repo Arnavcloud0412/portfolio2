@@ -19,6 +19,7 @@
 
   --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
   --font-marker: var(--font-marker), "Comic Sans MS", cursive;
+  --font-ananda: var(--font-ananda), "Georgia", cursive;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "Courier New", monospace;
 }

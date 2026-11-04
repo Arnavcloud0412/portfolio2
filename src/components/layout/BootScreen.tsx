@@ -3,16 +3,20 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Lottie, LottieSubscription, type LottieHandle } from "lottie-react";
 import { ReactNode, useEffect, useRef, useState } from "react";
+import {
+  HANDWRITE_END_S,
+  HandwrittenName,
+} from "@/components/layout/HandwrittenName";
 import { PageReadyContext } from "@/components/layout/page-ready";
 import { heroMotion } from "@/lib/hero-motion";
 import { stickerAssetSrc } from "@/lib/sticker-asset";
 import { setScrollLocked } from "@/lib/scroll";
 
 const CRITICAL_IMAGES = [stickerAssetSrc(), "/mountain-peak.png", "/mountain-only.png"];
-const LOTTIE_SRC = "/loading-animation.json?v=4";
+const LOTTIE_SRC = "/loading-animation.json?v=6";
 
-/** Animation is ~6.4s; keep a ceiling if complete never fires. */
-const FAILSAFE_MS = 12000;
+/** Lottie ~6.4s + handwriting hold; ceiling if complete never fires. */
+const FAILSAFE_MS = 15000;
 
 function lockPage() {
   document.documentElement.classList.add("boot-lock");
@@ -52,12 +56,34 @@ function BootCover({
 }) {
   const lottieRef = useRef<LottieHandle>(null);
   const completedRef = useRef(false);
+  const startedAtRef = useRef(0);
+  const holdTimerRef = useRef<number | null>(null);
 
   const markComplete = () => {
     if (completedRef.current) return;
     completedRef.current = true;
     onComplete();
   };
+
+  /** Wait out the handwriting hold even if Lottie finished first. */
+  const finishAfterHandwrite = () => {
+    if (completedRef.current) return;
+    if (reduceMotion) {
+      markComplete();
+      return;
+    }
+    const elapsedS = (performance.now() - startedAtRef.current) / 1000;
+    const waitMs = Math.max(0, (HANDWRITE_END_S - elapsedS) * 1000);
+    if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = window.setTimeout(markComplete, waitMs);
+  };
+
+  useEffect(() => {
+    startedAtRef.current = performance.now();
+    return () => {
+      if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (reduceMotion) {
@@ -84,9 +110,11 @@ function BootCover({
             preserveAspectRatio: "xMidYMid slice",
           }}
           subscriptions={{
-            [LottieSubscription.complete]: markComplete,
+            [LottieSubscription.complete]: finishAfterHandwrite,
           }}
         />
+        {/* After logo exits (~3.77s): Ananda handwriting + ~1.5s hold */}
+        <HandwrittenName play={!reduceMotion} />
       </div>
     </>
   );
