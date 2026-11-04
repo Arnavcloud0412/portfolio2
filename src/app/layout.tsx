@@ -52,6 +52,8 @@ export default function RootLayout({
       <head>
         <JsonLd />
         <link rel="preload" as="image" href={stickerAssetSrc()} />
+        <link rel="preload" as="image" href="/mountain-peak.png" />
+        <link rel="preload" as="image" href="/mountain-only.png" />
       </head>
       {/* Extensions such as Grammarly inject attributes on body before hydration. */}
       <body suppressHydrationWarning>

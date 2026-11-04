@@ -85,10 +85,22 @@ export function Header() {
     router.push(`/${href}`);
   };
 
+  const overDarkHero = isHomePage && activeSection === "hero";
+
   return (
     <>
-      <header className="pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-3 md:px-8 md:pt-5">
-        <div className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border-[3px] border-ink bg-offwhite/75 px-3 py-2 backdrop-blur-md md:px-4">
+      <header
+        className={`pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-3 md:px-8 md:pt-5 ${
+          overDarkHero ? "md:pt-6" : ""
+        }`}
+      >
+        <div
+          className={`pointer-events-auto mx-auto transition-[max-width,background-color,border-color,border-radius,backdrop-filter,padding,display,grid-template-columns] duration-300 ${
+            overDarkHero
+              ? "grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-none border-0 bg-transparent px-1 py-1 md:px-2"
+              : "flex max-w-6xl items-center justify-between gap-3 rounded-full border-[3px] border-ink bg-offwhite/75 px-3 py-2 backdrop-blur-md md:px-4"
+          }`}
+        >
           <Link
             href="/"
             onClick={(event) => {
@@ -97,16 +109,23 @@ export function Header() {
                 handleNavClick("#hero");
               }
             }}
-            className="flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 font-display text-lg leading-none tracking-wide text-acid uppercase transition-transform hover:-rotate-3 hover:scale-105"
+            className={`flex items-center gap-1 justify-self-start font-display text-lg leading-none tracking-wide uppercase transition-transform hover:-rotate-3 hover:scale-105 ${
+              overDarkHero
+                ? "px-1 py-1 text-white"
+                : "rounded-full bg-ink px-4 py-1.5 text-acid"
+            }`}
             aria-label={`${siteConfig.name} — home`}
           >
             {siteConfig.initials}
-            <span aria-hidden className="text-sm">
-              ✳
+            <span aria-hidden className={overDarkHero ? "text-acid" : "text-sm"}>
+              {overDarkHero ? "*" : "✳"}
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav
+            className={`hidden items-center gap-1 md:flex ${overDarkHero ? "justify-self-center" : ""}`}
+            aria-label="Primary"
+          >
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.replace("#", "");
               const isActive = isHomePage && activeSection === sectionId;
@@ -116,10 +135,14 @@ export function Header() {
                   key={item.href}
                   type="button"
                   onClick={() => handleNavClick(item.href)}
-                  className={`cursor-pointer rounded-full border-2 px-3.5 py-1.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors duration-150 ${
-                    isActive
-                      ? "border-ink bg-ink text-acid"
-                      : "border-transparent text-ink hover:border-ink hover:bg-acid"
+                  className={`cursor-pointer font-mono text-xs tracking-[0.12em] uppercase transition-colors duration-150 ${
+                    overDarkHero
+                      ? isActive
+                        ? "border-b border-acid px-3.5 py-1.5 text-white"
+                        : "border-b border-transparent px-3.5 py-1.5 text-white/70 hover:text-white"
+                      : isActive
+                        ? "rounded-full border-2 border-ink bg-ink px-3.5 py-1.5 text-acid"
+                        : "rounded-full border-2 border-transparent px-3.5 py-1.5 text-ink hover:border-ink hover:bg-acid"
                   }`}
                 >
                   {item.label}
@@ -128,11 +151,15 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-2 justify-self-end">
             <button
               type="button"
               onClick={() => handleNavClick("#contact")}
-              className="hidden cursor-pointer rounded-full border-2 border-ink bg-acid px-4 py-1.5 font-mono text-xs tracking-[0.12em] uppercase transition-all hover:-rotate-2 hover:bg-hot hover:text-white sm:inline-block"
+              className={`hidden cursor-pointer rounded-full font-mono text-xs tracking-[0.12em] uppercase transition-all sm:inline-block ${
+                overDarkHero
+                  ? "bg-acid px-5 py-2 text-ink hover:brightness-110"
+                  : "border-2 border-ink bg-acid px-4 py-1.5 hover:-rotate-2 hover:bg-hot hover:text-white"
+              }`}
             >
               Let&apos;s talk ↗
             </button>
@@ -141,7 +168,9 @@ export function Header() {
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-acid md:hidden"
+              className={`relative flex h-10 w-10 items-center justify-center rounded-full md:hidden ${
+                overDarkHero ? "border border-white/40 bg-acid" : "border-2 border-ink bg-acid"
+              }`}
             >
               <span className="flex w-4 flex-col gap-1">
                 <span
