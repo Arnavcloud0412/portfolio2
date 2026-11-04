@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { usePageReady } from "@/components/layout/page-ready";
 import { siteConfig } from "@/data/site";
+import { HERO_EASE, heroMotion } from "@/lib/hero-motion";
 import { scrollToId, setScrollLocked } from "@/lib/scroll";
 
 const SECTION_IDS = ["hero", "log", "work", "archive", "timeline", "skills", "about", "contact"];
@@ -16,6 +18,7 @@ const MENU_COLORS = ["bg-acid", "bg-hot text-white", "bg-cobalt text-white", "bg
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
+  const pageReady = usePageReady();
   const [activeSection, setActiveSection] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
   const isHomePage = pathname === "/";
@@ -91,15 +94,28 @@ export function Header() {
     <>
       <header
         className={`pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-3 md:px-8 md:pt-5 ${
-          overDarkHero ? "md:pt-6" : ""
+          overDarkHero ? "md:pt-7" : ""
         }`}
       >
-        <div
-          className={`pointer-events-auto mx-auto transition-[max-width,background-color,border-color,border-radius,backdrop-filter,padding,display,grid-template-columns] duration-300 ${
+        <motion.div
+          className={`pointer-events-auto mx-auto transition-[max-width,background-color,border-color,border-radius,backdrop-filter,padding,box-shadow] duration-300 ${
             overDarkHero
-              ? "grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-none border-0 bg-transparent px-1 py-1 md:px-2"
+              ? "grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-6 rounded-none border-0 bg-transparent px-1 py-1 md:gap-10 md:px-2"
               : "flex max-w-6xl items-center justify-between gap-3 rounded-full border-[3px] border-ink bg-offwhite/75 px-3 py-2 backdrop-blur-md md:px-4"
           }`}
+          initial={overDarkHero ? { opacity: 0, y: -12 } : false}
+          animate={
+            overDarkHero
+              ? pageReady
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: -12 }
+              : { opacity: 1, y: 0 }
+          }
+          transition={{
+            duration: 0.7,
+            delay: pageReady && overDarkHero ? heroMotion.chromeDelayS * 0.35 : 0,
+            ease: HERO_EASE,
+          }}
         >
           <Link
             href="/"
@@ -109,21 +125,40 @@ export function Header() {
                 handleNavClick("#hero");
               }
             }}
-            className={`flex items-center gap-1 justify-self-start font-display text-lg leading-none tracking-wide uppercase transition-transform hover:-rotate-3 hover:scale-105 ${
+            className={`group flex items-center gap-2.5 justify-self-start transition-transform ${
               overDarkHero
-                ? "px-1 py-1 text-white"
-                : "rounded-full bg-ink px-4 py-1.5 text-acid"
+                ? "px-1 py-1 text-white hover:opacity-90"
+                : "rounded-full bg-ink px-4 py-1.5 font-display text-lg leading-none tracking-wide text-acid uppercase hover:-rotate-3 hover:scale-105"
             }`}
             aria-label={`${siteConfig.name} — home`}
           >
-            {siteConfig.initials}
-            <span aria-hidden className={overDarkHero ? "text-acid" : "text-sm"}>
-              {overDarkHero ? "*" : "✳"}
-            </span>
+            {overDarkHero ? (
+              <>
+                <span className="font-display text-[1.35rem] leading-none tracking-[0.04em] uppercase md:text-[1.5rem]">
+                  {siteConfig.initials}
+                </span>
+                <span
+                  className="hidden h-3.5 w-px bg-white/25 sm:block"
+                  aria-hidden
+                />
+                <span className="hidden font-mono text-[10px] tracking-[0.22em] text-white/55 uppercase sm:inline">
+                  {siteConfig.name}
+                </span>
+              </>
+            ) : (
+              <>
+                {siteConfig.initials}
+                <span aria-hidden className="text-sm">
+                  ✳
+                </span>
+              </>
+            )}
           </Link>
 
           <nav
-            className={`hidden items-center gap-1 md:flex ${overDarkHero ? "justify-self-center" : ""}`}
+            className={`hidden items-center md:flex ${
+              overDarkHero ? "justify-self-center gap-0.5" : "gap-1"
+            }`}
             aria-label="Primary"
           >
             {NAV_ITEMS.map((item) => {
@@ -135,17 +170,29 @@ export function Header() {
                   key={item.href}
                   type="button"
                   onClick={() => handleNavClick(item.href)}
-                  className={`cursor-pointer font-mono text-xs tracking-[0.12em] uppercase transition-colors duration-150 ${
+                  className={`relative cursor-pointer font-mono uppercase transition-colors duration-200 ${
                     overDarkHero
-                      ? isActive
-                        ? "border-b border-acid px-3.5 py-1.5 text-white"
-                        : "border-b border-transparent px-3.5 py-1.5 text-white/70 hover:text-white"
-                      : isActive
-                        ? "rounded-full border-2 border-ink bg-ink px-3.5 py-1.5 text-acid"
-                        : "rounded-full border-2 border-transparent px-3.5 py-1.5 text-ink hover:border-ink hover:bg-acid"
+                      ? `px-3.5 py-2 text-[11px] tracking-[0.18em] ${
+                          isActive
+                            ? "text-white"
+                            : "text-white/55 hover:text-white/90"
+                        }`
+                      : `rounded-full border-2 px-3.5 py-1.5 text-xs tracking-[0.12em] ${
+                          isActive
+                            ? "border-ink bg-ink text-acid"
+                            : "border-transparent text-ink hover:border-ink hover:bg-acid"
+                        }`
                   }`}
                 >
                   {item.label}
+                  {overDarkHero && (
+                    <span
+                      aria-hidden
+                      className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-[#cfff00] transition-transform duration-300 ${
+                        isActive ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
+                  )}
                 </button>
               );
             })}
@@ -155,13 +202,16 @@ export function Header() {
             <button
               type="button"
               onClick={() => handleNavClick("#contact")}
-              className={`hidden cursor-pointer rounded-full font-mono text-xs tracking-[0.12em] uppercase transition-all sm:inline-block ${
+              className={`hidden cursor-pointer font-mono text-xs tracking-[0.14em] uppercase transition-all sm:inline-flex sm:items-center sm:gap-2 ${
                 overDarkHero
-                  ? "bg-acid px-5 py-2 text-ink hover:brightness-110"
-                  : "border-2 border-ink bg-acid px-4 py-1.5 hover:-rotate-2 hover:bg-hot hover:text-white"
+                  ? "rounded-full border border-[#cfff00]/55 bg-[#cfff00] px-5 py-2.5 text-[11px] font-medium tracking-[0.16em] text-black hover:bg-white hover:border-white"
+                  : "rounded-full border-2 border-ink bg-acid px-4 py-1.5 hover:-rotate-2 hover:bg-hot hover:text-white"
               }`}
             >
-              Let&apos;s talk ↗
+              Let&apos;s talk
+              <span aria-hidden className={overDarkHero ? "text-black/70" : ""}>
+                ↗
+              </span>
             </button>
             <button
               type="button"
@@ -169,29 +219,31 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               className={`relative flex h-10 w-10 items-center justify-center rounded-full md:hidden ${
-                overDarkHero ? "border border-white/40 bg-acid" : "border-2 border-ink bg-acid"
+                overDarkHero
+                  ? "border border-white/30 bg-white/5 backdrop-blur-sm"
+                  : "border-2 border-ink bg-acid"
               }`}
             >
               <span className="flex w-4 flex-col gap-1">
                 <span
-                  className={`block h-[2px] w-full bg-ink transition-transform duration-300 ${
-                    menuOpen ? "translate-y-[6px] rotate-45" : ""
-                  }`}
+                  className={`block h-[2px] w-full transition-transform duration-300 ${
+                    overDarkHero ? "bg-white" : "bg-ink"
+                  } ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`}
                 />
                 <span
-                  className={`block h-[2px] w-full bg-ink transition-opacity duration-300 ${
-                    menuOpen ? "opacity-0" : "opacity-100"
-                  }`}
+                  className={`block h-[2px] w-full transition-opacity duration-300 ${
+                    overDarkHero ? "bg-white" : "bg-ink"
+                  } ${menuOpen ? "opacity-0" : "opacity-100"}`}
                 />
                 <span
-                  className={`block h-[2px] w-full bg-ink transition-transform duration-300 ${
-                    menuOpen ? "-translate-y-[6px] -rotate-45" : ""
-                  }`}
+                  className={`block h-[2px] w-full transition-transform duration-300 ${
+                    overDarkHero ? "bg-white" : "bg-ink"
+                  } ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""}`}
                 />
               </span>
             </button>
           </div>
-        </div>
+        </motion.div>
       </header>
 
       <AnimatePresence>

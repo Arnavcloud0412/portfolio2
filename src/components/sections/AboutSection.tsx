@@ -16,7 +16,7 @@ export function AboutSection() {
           </FadeIn>
 
           <FadeIn delay={0.05}>
-            <h2 className="zine-mega mb-10 text-[clamp(4rem,11vw,9.5rem)]">
+            <h2 className="zine-mega mb-8 text-[clamp(4rem,11vw,9.5rem)] md:mb-10">
               Hi, I&apos;m
               <br />
               <span className="relative inline-block bg-pink px-3 -rotate-1">Arnav</span>
@@ -24,22 +24,26 @@ export function AboutSection() {
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <div className="max-w-2xl space-y-5 text-base leading-relaxed md:text-lg">
-              <p>
-                I&apos;m a <mark className="bg-acid px-1">software engineer and researcher</mark>{" "}
-                who likes building tools for messy, real-world problems — running a college
-                fest, approving internships, mapping a city. Along the way there have been a
-                few experiments that never made it past prototype, and I love those too.
+            <div className="about-bio max-w-[38rem]">
+              <p className="about-bio-lead">
+                I&apos;m a{" "}
+                <span className="about-bio-mark about-bio-mark-acid">
+                  software engineer and researcher
+                </span>{" "}
+                who likes building tools for messy, real-world problems — running a college fest,
+                approving internships, mapping a city.
               </p>
+
               <p>
-                I care about software that survives contact with real people:{" "}
-                <mark className="bg-pink px-1">zero duplicate receipts</mark>, approval flows
-                that actually work, and notes that help the next team pick things up. Quiet
-                systems, documented properly.
+                Along the way there have been a few experiments that never made it past prototype,
+                and I love those too. I care about software that survives contact with real people:{" "}
+                <span className="about-bio-mark about-bio-mark-pink">zero duplicate receipts</span>,
+                approval flows that actually work, and notes that help the next team pick things up.
               </p>
-              <p className="font-medium">
-                Right now I&apos;m looking after the projects above, writing up what I&apos;ve
-                learned, and open to select engineering projects.
+
+              <p className="about-bio-closing">
+                Quiet systems, documented properly. Right now I&apos;m looking after the projects
+                above, writing up what I&apos;ve learned, and open to select engineering projects.
               </p>
             </div>
           </FadeIn>

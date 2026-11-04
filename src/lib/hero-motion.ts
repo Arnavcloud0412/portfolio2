@@ -21,6 +21,8 @@ export const heroMotion = {
   mountainDurationS: 1.05,
   fogDelayS: 0.62,
   fogDurationS: 1.1,
+  /** Mist continuous left → right loop (seconds per segment). */
+  fogDriftDurationS: 40,
   textDelayS: 0.98,
   textDurationS: 0.95,
   /** UI chrome after the headline settles. */

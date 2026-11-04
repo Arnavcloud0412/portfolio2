@@ -132,7 +132,7 @@ export function HeroSection() {
               alt=""
               fill
               sizes="(max-width: 768px) 86vw, 66rem"
-              className="object-contain object-bottom"
+              className="object-contain object-bottom opacity-100"
             />
           </motion.div>
         </div>
@@ -170,16 +170,61 @@ export function HeroSection() {
           fill
           priority
           sizes="(max-width: 768px) 86vw, 66rem"
-          className="object-contain object-bottom"
+          className="object-contain object-bottom opacity-100"
         />
       </motion.div>
 
-      {/* Soft fog at the waterline — blends mountain into reflection */}
+      {/* Mist overlay — two copies with gap; seamless L→R loop (enter left / exit right) */}
       <motion.div
-        className="hero-waterline-fog pointer-events-none absolute inset-x-0 top-[42%] z-[4] h-[18%]"
+        className="hero-waterline-fog pointer-events-none absolute inset-x-0 top-1/2 z-[4] h-[min(34vh,22rem)] -translate-y-[50%]"
         aria-hidden
-        {...scenic(heroMotion.fogDelayS, heroMotion.fogDurationS, 24)}
-      />
+        initial={{ opacity: reduce ? 1 : 0 }}
+        animate={{ opacity: motionPlay || reduce ? 1 : 0 }}
+        transition={{
+          duration: reduce ? 0 : heroMotion.fogDurationS,
+          delay: motionPlay && !reduce ? heroMotion.fogDelayS : 0,
+          ease: HERO_EASE,
+        }}
+      >
+        <motion.div
+          className={`absolute top-0 flex w-max will-change-transform ${
+            reduce ? "left-1/2 -translate-x-1/2" : "left-0"
+          }`}
+          initial={false}
+          animate={
+            reduce || !motionPlay
+              ? { x: 0 }
+              : { x: ["-50%", "0%"] }
+          }
+          transition={
+            reduce || !motionPlay
+              ? { duration: 0 }
+              : {
+                  duration: heroMotion.fogDriftDurationS,
+                  ease: "linear",
+                  repeat: Infinity,
+                  repeatType: "loop",
+                }
+          }
+        >
+          {(reduce ? [0] : [0, 1]).map((i) => (
+            <div
+              key={i}
+              className={`relative h-[min(34vh,22rem)] w-[min(92vw,70rem)] shrink-0 ${
+                reduce ? "" : "mr-[22vw]"
+              }`}
+            >
+              <Image
+                src="/mountain-base-mist-overlay.png"
+                alt=""
+                fill
+                sizes="(max-width: 768px) 92vw, 70rem"
+                className="object-contain object-bottom opacity-55"
+              />
+            </div>
+          ))}
+        </motion.div>
+      </motion.div>
 
       {/* UI */}
       <div className="pointer-events-none relative z-20 h-full min-h-[100svh]">
@@ -187,19 +232,19 @@ export function HeroSection() {
           className="pointer-events-auto absolute bottom-[12rem] left-5 z-30 flex w-[min(100%,22rem)] gap-3 md:bottom-40 md:left-10 md:w-[24rem] lg:left-16 xl:left-20"
           {...enter(heroMotion.uiDelayS, 14)}
         >
-          <span className="mt-1 w-px shrink-0 self-stretch bg-[#cfff00]" aria-hidden />
-          <div className="min-w-0">
-            <p className="mb-2.5 font-mono text-[10px] tracking-[0.2em] text-[#cfff00] uppercase sm:text-[11px]">
+          <span className="mt-1 w-px shrink-0 self-stretch bg-[#cfff00]/80" aria-hidden />
+          <div className="hero-bio min-w-0">
+            <p className="hero-bio-tag">
               [ {siteConfig.tagline} ]
             </p>
-            <p className="text-[14px] leading-relaxed text-white/90 md:text-[15px]">
+            <p className="hero-bio-copy">
               I build software people{" "}
-              <span className="font-semibold text-[#cfff00]">actually use</span> – platforms for
-              events, colleges and govtech. Mostly written after midnight, always shipped before the
-              deadline.
+              <em className="hero-bio-em">actually use</em>
+              {" "}— platforms for events, colleges and govtech. Mostly written after midnight,
+              always shipped before the deadline.
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Magnet>
                 <button
                   type="button"
@@ -215,9 +260,9 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollToId("contact")}
-                className="cursor-pointer rounded-full border border-white/55 px-5 py-3 font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase transition-colors hover:border-[#cfff00] hover:text-[#cfff00] md:py-3.5 md:text-xs"
+                className="cursor-pointer rounded-full border border-white/45 px-5 py-3 font-mono text-[11px] font-medium tracking-[0.14em] text-white/90 uppercase transition-colors hover:border-[#cfff00] hover:text-[#cfff00] md:py-3.5 md:text-xs"
               >
-                Say hi 💬
+                Say hi
               </button>
             </div>
           </div>

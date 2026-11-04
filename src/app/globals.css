@@ -114,6 +114,95 @@ html.lenis body {
     @apply inline-block border-2 border-ink bg-offwhite px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink;
   }
 
+  /* Hero intro blurb */
+  .hero-bio-tag {
+    margin-bottom: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #cfff00;
+  }
+
+  .hero-bio-copy {
+    max-width: 22rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  @media (min-width: 768px) {
+    .hero-bio-copy {
+      font-size: 1.015rem;
+      line-height: 1.7;
+    }
+  }
+
+  .hero-bio-em {
+    font-style: normal;
+    font-weight: 600;
+    color: #cfff00;
+  }
+
+  /* About / bio body type */
+  .about-bio {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .about-bio p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    letter-spacing: -0.011em;
+    color: var(--color-ink-muted);
+  }
+
+  .about-bio-lead {
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem) !important;
+    line-height: 1.55 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--color-ink) !important;
+    font-weight: 500;
+  }
+
+  .about-bio-closing {
+    margin-top: 0.15rem;
+    padding-top: 1.15rem;
+    border-top: 2px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    font-size: 1.02rem !important;
+    line-height: 1.7 !important;
+    color: var(--color-ink) !important;
+    font-weight: 500;
+  }
+
+  .about-bio-mark {
+    display: inline;
+    padding: 0.05em 0.22em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .about-bio-mark-acid {
+    background: color-mix(in srgb, var(--color-acid) 72%, transparent);
+  }
+
+  .about-bio-mark-pink {
+    background: color-mix(in srgb, var(--color-pink) 68%, transparent);
+  }
+
+  @media (min-width: 768px) {
+    .about-bio p {
+      font-size: 1.125rem;
+      line-height: 1.8;
+    }
+
+    .about-bio-closing {
+      font-size: 1.08rem !important;
+    }
+  }
+
   /* Halftone overlay for photos */
   .halftone {
     background-image: radial-gradient(circle at center, #0d0d0d 0.9px, transparent 1.3px);
@@ -198,26 +287,25 @@ html.boot-lock body {
   transform: translateZ(0);
 }
 
-/* Soften the cutout mountain base into the waterline */
+/* Mountain cutout — fully opaque art; no mask/blend that lets the backdrop bleed */
 .hero-mountain-cutout {
-  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  opacity: 1;
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: none;
 }
 
-/* Mist band where mountain meets water */
+.hero-mountain-cutout img {
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+/* Mist band where mountain meets water — image overlay, no CSS fog blur */
 .hero-waterline-fog {
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(210, 215, 220, 0.06) 28%,
-    rgba(235, 238, 240, 0.16) 48%,
-    rgba(8, 8, 8, 0.22) 72%,
-    transparent 100%
-  );
-  filter: blur(22px);
-  transform: scaleX(1.12);
-  transform-origin: center;
   pointer-events: none;
+  mix-blend-mode: normal;
 }
 
 /*
