@@ -88,32 +88,16 @@ export function Header() {
     router.push(`/${href}`);
   };
 
-  const overDarkHero = isHomePage && activeSection === "hero";
-
   return (
     <>
-      <header
-        className={`pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-3 md:px-8 md:pt-5 ${
-          overDarkHero ? "md:pt-7" : ""
-        }`}
-      >
+      <header className="pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-3 md:px-8 md:pt-6">
         <motion.div
-          className={`pointer-events-auto mx-auto transition-[max-width,background-color,border-color,border-radius,backdrop-filter,padding,box-shadow] duration-300 ${
-            overDarkHero
-              ? "grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-6 rounded-none border-0 bg-transparent px-1 py-1 md:gap-10 md:px-2"
-              : "flex max-w-6xl items-center justify-between gap-3 rounded-full border-[3px] border-ink bg-offwhite/75 px-3 py-2 backdrop-blur-md md:px-4"
-          }`}
-          initial={overDarkHero ? { opacity: 0, y: -12 } : false}
-          animate={
-            overDarkHero
-              ? pageReady
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: -12 }
-              : { opacity: 1, y: 0 }
-          }
+          className="nav-glass pointer-events-auto mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 rounded-full border border-white/15 px-3 py-2 md:gap-8 md:px-5 md:py-2.5"
+          initial={{ opacity: 0, y: -12 }}
+          animate={pageReady || !isHomePage ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
           transition={{
             duration: 0.7,
-            delay: pageReady && overDarkHero ? heroMotion.chromeDelayS * 0.35 : 0,
+            delay: pageReady && isHomePage ? heroMotion.chromeDelayS * 0.35 : 0,
             ease: HERO_EASE,
           }}
         >
@@ -125,42 +109,19 @@ export function Header() {
                 handleNavClick("#hero");
               }
             }}
-            className={`group flex items-center gap-2.5 justify-self-start transition-transform ${
-              overDarkHero
-                ? "px-1 py-1 text-white hover:opacity-90"
-                : "rounded-full bg-ink px-4 py-1.5 font-display text-lg leading-none tracking-wide text-acid uppercase hover:-rotate-3 hover:scale-105"
-            }`}
+            className="group flex items-center gap-2.5 justify-self-start px-1 py-1 text-white transition-opacity hover:opacity-90"
             aria-label={`${siteConfig.name} — home`}
           >
-            {overDarkHero ? (
-              <>
-                <span className="font-display text-[1.35rem] leading-none tracking-[0.04em] uppercase md:text-[1.5rem]">
-                  {siteConfig.initials}
-                </span>
-                <span
-                  className="hidden h-3.5 w-px bg-white/25 sm:block"
-                  aria-hidden
-                />
-                <span className="hidden font-mono text-[10px] tracking-[0.22em] text-white/55 uppercase sm:inline">
-                  {siteConfig.name}
-                </span>
-              </>
-            ) : (
-              <>
-                {siteConfig.initials}
-                <span aria-hidden className="text-sm">
-                  ✳
-                </span>
-              </>
-            )}
+            <span className="font-display text-[1.35rem] leading-none tracking-[0.04em] uppercase md:text-[1.5rem]">
+              {siteConfig.initials}
+            </span>
+            <span className="hidden h-3.5 w-px bg-white/25 sm:block" aria-hidden />
+            <span className="hidden font-mono text-[10px] tracking-[0.22em] text-white/55 uppercase sm:inline">
+              {siteConfig.name}
+            </span>
           </Link>
 
-          <nav
-            className={`hidden items-center md:flex ${
-              overDarkHero ? "justify-self-center gap-0.5" : "gap-1"
-            }`}
-            aria-label="Primary"
-          >
+          <nav className="hidden items-center justify-self-center gap-0.5 md:flex" aria-label="Primary">
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.replace("#", "");
               const isActive = isHomePage && activeSection === sectionId;
@@ -170,29 +131,17 @@ export function Header() {
                   key={item.href}
                   type="button"
                   onClick={() => handleNavClick(item.href)}
-                  className={`relative cursor-pointer font-mono uppercase transition-colors duration-200 ${
-                    overDarkHero
-                      ? `px-3.5 py-2 text-[11px] tracking-[0.18em] ${
-                          isActive
-                            ? "text-white"
-                            : "text-white/55 hover:text-white/90"
-                        }`
-                      : `rounded-full border-2 px-3.5 py-1.5 text-xs tracking-[0.12em] ${
-                          isActive
-                            ? "border-ink bg-ink text-acid"
-                            : "border-transparent text-ink hover:border-ink hover:bg-acid"
-                        }`
+                  className={`relative cursor-pointer px-3.5 py-2 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors duration-200 ${
+                    isActive ? "text-white" : "text-white/55 hover:text-white/90"
                   }`}
                 >
                   {item.label}
-                  {overDarkHero && (
-                    <span
-                      aria-hidden
-                      className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-[#cfff00] transition-transform duration-300 ${
-                        isActive ? "scale-x-100" : "scale-x-0"
-                      }`}
-                    />
-                  )}
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-[#cfff00] transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
                 </button>
               );
             })}
@@ -202,14 +151,10 @@ export function Header() {
             <button
               type="button"
               onClick={() => handleNavClick("#contact")}
-              className={`hidden cursor-pointer font-mono text-xs tracking-[0.14em] uppercase transition-all sm:inline-flex sm:items-center sm:gap-2 ${
-                overDarkHero
-                  ? "rounded-full border border-[#cfff00]/55 bg-[#cfff00] px-5 py-2.5 text-[11px] font-medium tracking-[0.16em] text-black hover:bg-white hover:border-white"
-                  : "rounded-full border-2 border-ink bg-acid px-4 py-1.5 hover:-rotate-2 hover:bg-hot hover:text-white"
-              }`}
+              className="hidden cursor-pointer items-center gap-2 rounded-full border border-[#cfff00]/55 bg-[#cfff00] px-5 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] text-black uppercase transition-all hover:border-white hover:bg-white sm:inline-flex"
             >
               Let&apos;s talk
-              <span aria-hidden className={overDarkHero ? "text-black/70" : ""}>
+              <span aria-hidden className="text-black/70">
                 ↗
               </span>
             </button>
@@ -218,27 +163,23 @@ export function Header() {
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className={`relative flex h-10 w-10 items-center justify-center rounded-full md:hidden ${
-                overDarkHero
-                  ? "border border-white/30 bg-white/5 backdrop-blur-sm"
-                  : "border-2 border-ink bg-acid"
-              }`}
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/5 backdrop-blur-sm md:hidden"
             >
               <span className="flex w-4 flex-col gap-1">
                 <span
-                  className={`block h-[2px] w-full transition-transform duration-300 ${
-                    overDarkHero ? "bg-white" : "bg-ink"
-                  } ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`}
+                  className={`block h-[2px] w-full bg-white transition-transform duration-300 ${
+                    menuOpen ? "translate-y-[6px] rotate-45" : ""
+                  }`}
                 />
                 <span
-                  className={`block h-[2px] w-full transition-opacity duration-300 ${
-                    overDarkHero ? "bg-white" : "bg-ink"
-                  } ${menuOpen ? "opacity-0" : "opacity-100"}`}
+                  className={`block h-[2px] w-full bg-white transition-opacity duration-300 ${
+                    menuOpen ? "opacity-0" : "opacity-100"
+                  }`}
                 />
                 <span
-                  className={`block h-[2px] w-full transition-transform duration-300 ${
-                    overDarkHero ? "bg-white" : "bg-ink"
-                  } ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""}`}
+                  className={`block h-[2px] w-full bg-white transition-transform duration-300 ${
+                    menuOpen ? "-translate-y-[6px] -rotate-45" : ""
+                  }`}
                 />
               </span>
             </button>
