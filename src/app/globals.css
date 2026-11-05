@@ -331,6 +331,23 @@ html.boot-lock body {
   mix-blend-mode: normal;
 }
 
+.hero-fog-drift {
+  animation: hero-fog-marquee 40s linear infinite;
+}
+
+.hero-shell.is-shrinking .hero-fog-drift {
+  animation-play-state: paused;
+}
+
+@keyframes hero-fog-marquee {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 /*
   Lower-half water — Alegria ripple on a clipped copy of the hero image.
 */
@@ -376,6 +393,10 @@ html.boot-lock body {
   pointer-events: none;
 }
 
+.hero-shell.is-shrinking .hero-water-sheen {
+  animation-play-state: paused;
+}
+
 @keyframes water-sheen-drift {
   to {
     transform: translate3d(7%, 0, 0) skewX(2deg);
@@ -387,6 +408,9 @@ html.boot-lock body {
     filter: none;
   }
   .hero-water-sheen {
+    animation: none;
+  }
+  .hero-fog-drift {
     animation: none;
   }
 }
