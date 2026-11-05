@@ -294,6 +294,125 @@ html.boot-lock body {
   transform: translateZ(0);
 }
 
+/* Organic topo SVG on black — drifting / breathing layers */
+.hero-topo {
+  background: #030403;
+}
+
+.hero-topo__map {
+  will-change: transform, opacity;
+}
+
+.hero-topo__map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.hero-topo__map--a {
+  opacity: 1;
+  animation:
+    hero-topo-drift-a 22s ease-in-out infinite alternate,
+    hero-topo-breathe-a 9s ease-in-out infinite alternate;
+}
+
+.hero-topo__map--b {
+  opacity: 0.4;
+  mix-blend-mode: screen;
+  animation:
+    hero-topo-drift-b 16s ease-in-out infinite alternate,
+    hero-topo-breathe-b 7s ease-in-out infinite alternate;
+}
+
+.hero-topo__map--c {
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  animation: hero-topo-drift-c 14s ease-in-out infinite alternate;
+}
+
+.hero-topo__vignette {
+  background: radial-gradient(
+    ellipse 80% 75% at 50% 50%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes hero-topo-drift-a {
+  0% {
+    transform: translate3d(-3.5%, -2.5%, 0) scale(1.08) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(1.5%, 2%, 0) scale(1.14) rotate(0.4deg);
+  }
+  100% {
+    transform: translate3d(4%, 1%, 0) scale(1.1) rotate(1.6deg);
+  }
+}
+
+@keyframes hero-topo-drift-b {
+  0% {
+    transform: translate3d(4%, 2.5%, 0) scale(1.12) rotate(1.2deg);
+  }
+  50% {
+    transform: translate3d(-2%, -1%, 0) scale(1.06) rotate(-0.3deg);
+  }
+  100% {
+    transform: translate3d(-4.5%, -3%, 0) scale(1.15) rotate(-1.8deg);
+  }
+}
+
+@keyframes hero-topo-drift-c {
+  0% {
+    transform: translate3d(-2.5%, 3.5%, 0) scale(1.18) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(2%, -1%, 0) scale(1.12) rotate(1.2deg);
+  }
+  100% {
+    transform: translate3d(3.5%, -3%, 0) scale(1.2) rotate(-2.2deg);
+  }
+}
+
+@keyframes hero-topo-breathe-a {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-topo-breathe-b {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+.hero-topo--static .hero-topo__map--a,
+.hero-topo--static .hero-topo__map--b,
+.hero-topo--static .hero-topo__map--c {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-topo__map--a,
+  .hero-topo__map--b,
+  .hero-topo__map--c {
+    animation: none;
+  }
+}
+
+
+
+
+
 /* Frosted glass navbar — same pane on hero and light sections */
 .nav-glass {
   -webkit-backdrop-filter: blur(18px) saturate(1.45);

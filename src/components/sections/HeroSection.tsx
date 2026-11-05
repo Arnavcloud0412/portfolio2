@@ -10,6 +10,8 @@ import {
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePageReady } from "@/components/layout/page-ready";
+import { HeroPostcardSignature } from "@/components/sections/HeroPostcardSignature";
+import { HeroTopoBackground } from "@/components/sections/HeroTopoBackground";
 import { Magnet } from "@/components/zine/Magnet";
 import { siteConfig } from "@/data/site";
 import { HERO_EASE, heroMotion } from "@/lib/hero-motion";
@@ -79,6 +81,9 @@ export function HeroSection() {
     ]
   );
 
+  // Signature stroke draws through the last stretch of the shrink → postcard.
+  const signatureDraw = useTransform(scrollYProgress, [0.52, 0.98], [0, 1]);
+
   // Fog keeps drifting while the hero still fills the viewport; pause only once shrink is underway.
   useMotionValueEvent(scrollYProgress, "change", (value) => {
     setFogPaused(value > 0.12);
@@ -113,8 +118,10 @@ export function HeroSection() {
       } ${fogPaused ? "is-shrinking" : ""}`}
     >
       <div className="sticky top-0 flex h-[100svh] min-h-[100svh] items-center justify-center overflow-hidden bg-black">
+        <HeroTopoBackground />
+
         <motion.div
-          className="hero-postcard relative h-full w-full origin-center overflow-hidden will-change-transform"
+          className="hero-postcard relative z-10 h-full w-full origin-center overflow-hidden will-change-transform"
           style={{
             scale: reduce ? 1 : scale,
             borderRadius: reduce ? 0 : radius,
@@ -379,6 +386,11 @@ export function HeroSection() {
             </motion.div>
           </div>
         </motion.div>
+
+        <HeroPostcardSignature
+          drawProgress={signatureDraw}
+          postcardWidthPx={POSTCARD_WIDTH_PX}
+        />
       </div>
     </section>
   );
