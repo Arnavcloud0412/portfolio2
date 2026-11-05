@@ -23,7 +23,7 @@ export function OperatorLogSection() {
           <FadeIn delay={0.1}>
             <h2 className="zine-display relative text-[clamp(2.75rem,7vw,6rem)]">
               Software that holds up when{" "}
-              <span className="relative inline-block bg-acid px-2 -rotate-1">real people</span>{" "}
+              <span className="relative inline-block bg-[#cfff00] px-2 text-black -rotate-1">real people</span>{" "}
               show up.
               <Squiggle className="mt-3 block h-4 w-40 text-hot md:w-64" delay={0.6} />
             </h2>
@@ -48,7 +48,7 @@ export function OperatorLogSection() {
             <ul className="mt-10 space-y-3 border-t-[3px] border-ink pt-6">
               {LOG_ENTRIES.map((entry, i) => (
                 <li key={entry} className="flex gap-4 font-mono text-xs leading-relaxed md:text-sm">
-                  <span className="shrink-0 bg-ink px-1.5 text-acid">
+                  <span className="shrink-0 bg-void px-1.5 text-acid">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span>{entry}</span>
@@ -65,7 +65,7 @@ export function OperatorLogSection() {
             <div className="print-shadow border-[3px] border-ink bg-offwhite p-6">
               <div className="mb-5 flex items-center justify-between border-b-[3px] border-ink pb-4">
                 <span className="zine-display text-4xl">{siteConfig.initials}</span>
-                <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-acid px-3 py-1 font-mono text-[11px] tracking-[0.12em] uppercase">
+                <span className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-[#cfff00] px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-black uppercase">
                   {siteConfig.status}
                 </span>
               </div>

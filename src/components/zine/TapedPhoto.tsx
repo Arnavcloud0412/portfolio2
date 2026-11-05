@@ -35,7 +35,7 @@ export function TapedPhoto({
   halftone = false,
   tape = ["white", "white"],
   fallbackLabel = "Photo goes here",
-  fallbackClassName = "bg-pink text-ink",
+  fallbackClassName = "bg-pink text-black",
   objectPosition = "center",
   sizes = "(max-width: 768px) 90vw, 480px",
   priority = false,
@@ -53,7 +53,7 @@ export function TapedPhoto({
       <Tape color={tape[1] ?? "white"} className="-top-3 -right-5" rotate={38} />
 
       <div className="print-shadow border-[3px] border-ink bg-offwhite p-2 md:p-3">
-        <div className={`relative overflow-hidden ${aspect} bg-ink/10`}>
+        <div className={`relative overflow-hidden ${aspect} bg-void/10`}>
           {failed || !src ? (
             <div
               className={`flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center ${fallbackClassName}`}

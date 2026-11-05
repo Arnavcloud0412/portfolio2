@@ -55,7 +55,7 @@ export function SystemPulseSection({ highlight }: { highlight: SystemHighlight }
 
   return (
     <section>
-      <div className="relative overflow-hidden bg-ink text-seashell">
+      <div className="relative overflow-hidden bg-void text-white">
         <div className="absolute inset-0 opacity-[0.07]">
           <div
             className="h-full w-full"
@@ -68,10 +68,10 @@ export function SystemPulseSection({ highlight }: { highlight: SystemHighlight }
         </div>
 
         <div className="relative px-6 py-12 md:px-10 md:py-16 lg:px-14">
-          <p className="label-caps mb-8 text-seashell/50">Impact at a glance</p>
+          <p className="label-caps mb-8 text-white/50">Impact at a glance</p>
 
           <motion.h3
-            className="serif-display max-w-3xl text-[clamp(1.75rem,4vw,3rem)] leading-[1.12] text-seashell"
+            className="serif-display max-w-3xl text-[clamp(1.75rem,4vw,3rem)] leading-[1.12] text-white"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -80,7 +80,7 @@ export function SystemPulseSection({ highlight }: { highlight: SystemHighlight }
             {highlight.headline}
           </motion.h3>
 
-          <div className={`mt-12 grid gap-8 border-t border-seashell/15 pt-10 ${metricsCols}`}>
+          <div className={`mt-12 grid gap-8 border-t border-white/15 pt-10 ${metricsCols}`}>
             {highlight.metrics.map((metric, i) => (
               <motion.div
                 key={metric.label}
@@ -89,21 +89,21 @@ export function SystemPulseSection({ highlight }: { highlight: SystemHighlight }
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
               >
-                <p className="serif-display text-[clamp(2rem,5vw,3.5rem)] leading-none text-seashell">
+                <p className="serif-display text-[clamp(2rem,5vw,3.5rem)] leading-none text-white">
                   {metric.value}
                 </p>
-                <p className="label-caps mt-3 text-seashell/55">{metric.label}</p>
+                <p className="label-caps mt-3 text-white/55">{metric.label}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </div>
 
-      <div className={`grid gap-[3px] border-[3px] border-ink bg-ink ${moduleCols}`}>
+      <div className={`grid gap-[3px] border-[3px] border-ink bg-void ${moduleCols}`}>
         {highlight.modules.map((mod, i) => (
           <motion.div
             key={mod.title}
-            className="group relative overflow-hidden bg-seashell p-6 transition-all duration-300 hover:bg-acid md:p-8"
+            className="group relative overflow-hidden bg-seashell p-6 text-ink transition-all duration-300 hover:bg-[#cfff00] hover:text-black md:p-8"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

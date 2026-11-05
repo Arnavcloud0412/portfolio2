@@ -7,12 +7,12 @@ import { Sticker } from "@/components/zine/Sticker";
 import { archiveSystems, getSystemPath } from "@/data/systems";
 
 const STICKER_STYLES = [
-  "bg-acid text-ink",
-  "bg-pink text-ink",
-  "bg-cobalt text-white",
-  "bg-hot text-white",
+  "bg-[#121212] text-white",
+  "bg-void text-[#cfff00]",
+  "bg-[#161616] text-white",
+  "bg-[#0c0c0c] text-white",
   "bg-offwhite text-ink",
-  "bg-acid text-ink",
+  "bg-[#121212] text-[#cfff00]",
 ];
 const ROTATIONS = [-6, 4, -3, 7, -5, 3];
 
@@ -38,7 +38,7 @@ export function ArchiveSection() {
         <FadeIn delay={0.2} className="relative">
           <Link
             href="/archive"
-            className="group inline-flex items-center gap-3 rounded-full border-[3px] border-ink bg-ink px-7 py-4 font-mono text-xs font-medium tracking-[0.14em] text-acid uppercase transition-colors hover:bg-acid hover:text-ink"
+            className="group inline-flex items-center gap-3 rounded-full border-[3px] border-ink bg-void px-7 py-4 font-mono text-xs font-medium tracking-[0.14em] text-acid uppercase transition-colors hover:bg-acid hover:text-black"
           >
             See all projects
             <span className="transition-transform group-hover:translate-x-1">→</span>

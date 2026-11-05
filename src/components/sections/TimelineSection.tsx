@@ -66,12 +66,12 @@ function formatDateColumn(date: string) {
 
 export function TimelineSection() {
   return (
-    <section id="timeline" className="relative scroll-mt-0 bg-cobalt text-white">
-      <TornEdge position="top" className="text-cobalt" seed={11} />
+    <section id="timeline" className="relative scroll-mt-0 bg-void text-white">
+      <TornEdge position="top" className="text-void" seed={11} />
 
       <div className="section-block">
         <FadeIn>
-          <p className="mb-8 inline-block -rotate-2 border-2 border-white px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase">
+          <p className="mb-8 inline-block -rotate-2 border border-[#cfff00]/40 bg-[#cfff00]/10 px-3 py-1 font-mono text-xs tracking-[0.14em] text-[#cfff00] uppercase">
             04 — My story so far
           </p>
         </FadeIn>

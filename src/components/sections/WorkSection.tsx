@@ -9,11 +9,11 @@ import { Tape } from "@/components/zine/Tape";
 import { flagshipSystems, getSystemPath, type SystemDetail } from "@/data/systems";
 
 const THEMES = [
-  { bg: "bg-hot", text: "text-white", stroke: "[-webkit-text-stroke:2px_#fff]", tape: "pink" as const },
-  { bg: "bg-cobalt", text: "text-white", stroke: "[-webkit-text-stroke:2px_#fff]", tape: "white" as const },
-  { bg: "bg-acid", text: "text-ink", stroke: "[-webkit-text-stroke:2px_#0d0d0d]", tape: "pink" as const },
-  { bg: "bg-pink", text: "text-ink", stroke: "[-webkit-text-stroke:2px_#0d0d0d]", tape: "white" as const },
-  { bg: "bg-ink", text: "text-seashell", stroke: "[-webkit-text-stroke:2px_#efece4]", tape: "yellow" as const },
+  { bg: "bg-void", text: "text-white", stroke: "[-webkit-text-stroke:2px_rgba(255,255,255,0.35)]", tape: "yellow" as const },
+  { bg: "bg-[#121212]", text: "text-white", stroke: "[-webkit-text-stroke:2px_rgba(207,255,0,0.45)]", tape: "white" as const },
+  { bg: "bg-void", text: "text-[#cfff00]", stroke: "[-webkit-text-stroke:2px_rgba(207,255,0,0.35)]", tape: "yellow" as const },
+  { bg: "bg-[#0a0a0a]", text: "text-white", stroke: "[-webkit-text-stroke:2px_rgba(255,255,255,0.3)]", tape: "pink" as const },
+  { bg: "bg-[#141414]", text: "text-white", stroke: "[-webkit-text-stroke:2px_#cfff00]", tape: "yellow" as const },
 ];
 
 function stackOf(system: SystemDetail) {
@@ -37,9 +37,9 @@ function Shot({
       className={`rounded-xl border-[3px] border-ink bg-offwhite p-1.5 shadow-[8px_8px_0_rgba(13,13,13,0.9)] transition-transform duration-500 ease-out group-hover/card:-translate-y-1.5 group-hover/card:rotate-0 group-hover/card:scale-[1.02] ${className}`}
     >
       <Tape color={tape} className="-top-3 left-10" rotate={-8} />
-      <div className="absolute inset-1.5 overflow-hidden rounded-md bg-ink/10">
+      <div className="absolute inset-1.5 overflow-hidden rounded-md bg-void/10">
         {failed ? (
-          <div className="flex h-full min-h-40 w-full flex-col items-center justify-center gap-1 bg-acid p-4 text-center text-ink">
+          <div className="flex h-full min-h-40 w-full flex-col items-center justify-center gap-1 bg-acid p-4 text-center text-black">
             <span className="zine-display text-6xl">{system.id}</span>
             <span className="font-mono text-[10px] tracking-[0.14em] uppercase">Screenshot coming</span>
           </div>
@@ -123,11 +123,11 @@ function DeckCard({
               </p>
             </div>
 
-            <span className="inline-flex w-fit items-center gap-3 rounded-full bg-offwhite py-2 pr-2 pl-5 font-mono text-xs font-bold tracking-[0.12em] text-ink uppercase transition-colors group-hover/card:bg-acid">
+            <span className="inline-flex w-fit items-center gap-3 rounded-full bg-offwhite py-2 pr-2 pl-5 font-mono text-xs font-bold tracking-[0.12em] text-ink uppercase transition-colors group-hover/card:bg-acid group-hover/card:text-black">
               Read the story
               <span
                 aria-hidden
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-base text-offwhite transition-transform duration-300 group-hover/card:rotate-45"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-void text-base text-white transition-transform duration-300 group-hover/card:rotate-45"
               >
                 ↗
               </span>
@@ -170,7 +170,7 @@ export function WorkSection() {
             <h2 className="zine-mega text-[clamp(4.5rem,15vw,14rem)]">
               Stuff I&apos;ve
               <br />
-              <span className="inline-block bg-ink px-3 text-acid">shipped</span>
+              <span className="inline-block bg-[#cfff00] px-3 text-black">shipped</span>
             </h2>
           </FadeIn>
           <FadeIn delay={0.2}>

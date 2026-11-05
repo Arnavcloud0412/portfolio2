@@ -19,7 +19,7 @@ export function AboutSection() {
             <h2 className="zine-mega mb-8 text-[clamp(4rem,11vw,9.5rem)] md:mb-10">
               Hi, I&apos;m
               <br />
-              <span className="relative inline-block bg-pink px-3 -rotate-1">Arnav</span>
+              <span className="relative inline-block bg-[#cfff00] px-3 text-black -rotate-1">Arnav</span>
             </h2>
           </FadeIn>
 

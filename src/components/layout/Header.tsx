@@ -13,7 +13,13 @@ const SECTION_IDS = ["hero", "log", "work", "archive", "timeline", "skills", "ab
 
 const NAV_ITEMS = siteConfig.nav.filter((item) => item.href !== "#contact");
 
-const MENU_COLORS = ["bg-acid", "bg-hot text-white", "bg-cobalt text-white", "bg-pink", "bg-acid"];
+const MENU_COLORS = [
+  "bg-acid text-black",
+  "bg-hot text-white",
+  "bg-cobalt text-white",
+  "bg-pink text-black",
+  "bg-acid text-black",
+];
 
 export function Header() {
   const pathname = usePathname();
@@ -191,7 +197,7 @@ export function Header() {
         {menuOpen && (
           <motion.div
             key="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col bg-ink pt-24 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-void pt-24 md:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}

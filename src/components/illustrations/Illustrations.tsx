@@ -340,7 +340,7 @@ export function TimelineDots({ count }: { count: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <motion.div
           key={i}
-          className="h-1.5 w-1.5 rounded-full bg-ink"
+          className="h-1.5 w-1.5 rounded-full bg-void"
           initial={{ opacity: 0, scale: 0 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}

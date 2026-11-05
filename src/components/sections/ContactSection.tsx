@@ -11,20 +11,20 @@ import { siteConfig } from "@/data/site";
 import { zinePhotos } from "@/data/zine-photos";
 import { stickerAssetSrc } from "@/lib/sticker-asset";
 
-const SOCIAL_STYLES = ["bg-acid text-ink", "bg-pink text-ink", "bg-hot text-white"];
+const SOCIAL_STYLES = ["bg-acid text-black", "bg-pink text-black", "bg-hot text-white"];
 const SOCIAL_ROTATIONS = [-3, 2, -2];
 
 export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-0 overflow-hidden bg-ink text-seashell"
+      className="relative scroll-mt-0 overflow-hidden bg-void text-white"
     >
-      <TornEdge position="top" className="text-ink" seed={23} />
+      <TornEdge position="top" className="text-void" seed={23} />
 
       <div className="page-padding relative flex min-h-screen flex-col py-24 md:py-28">
         <FadeIn>
-          <p className="mb-10 inline-block rotate-1 border-2 border-seashell px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase">
+          <p className="mb-10 inline-block rotate-1 border-2 border-white/25 px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase">
             07 — Last page, I promise
           </p>
         </FadeIn>
@@ -55,7 +55,7 @@ export function ContactSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ rotate: `${SOCIAL_ROTATIONS[i % SOCIAL_ROTATIONS.length]}deg` }}
-                    className={`wiggle-hover inline-block rounded-full border-[3px] border-seashell px-6 py-3 font-mono text-sm font-medium tracking-[0.12em] uppercase transition-transform hover:scale-105 ${
+                    className={`wiggle-hover inline-block rounded-full border-[3px] border-white/25 px-6 py-3 font-mono text-sm font-medium tracking-[0.12em] uppercase transition-transform hover:scale-105 ${
                       SOCIAL_STYLES[i % SOCIAL_STYLES.length]
                     }`}
                   >
@@ -68,7 +68,7 @@ export function ContactSection() {
                 <a
                   href={siteConfig.resume.href}
                   download={siteConfig.resume.filename}
-                  className="inline-flex items-center gap-2 rounded-full border-[3px] border-seashell bg-seashell px-6 py-3 font-mono text-sm font-medium tracking-[0.12em] text-ink uppercase transition-colors hover:bg-acid"
+                  className="inline-flex items-center gap-2 rounded-full border-[3px] border-white/25 bg-white/10 px-6 py-3 font-mono text-sm font-medium tracking-[0.12em] text-white uppercase transition-colors hover:border-acid hover:bg-acid hover:text-black"
                 >
                   Resume <span aria-hidden>↓</span>
                 </a>
@@ -76,7 +76,7 @@ export function ContactSection() {
             </FadeIn>
 
             <FadeIn delay={0.4} className="mt-10 font-mono text-xs tracking-[0.14em] uppercase">
-              <span className="text-seashell/60">Find me in —</span> {siteConfig.location} ·{" "}
+              <span className="text-white/60">Find me in —</span> {siteConfig.location} ·{" "}
               {siteConfig.timezone}
             </FadeIn>
           </div>
@@ -93,7 +93,7 @@ export function ContactSection() {
               tape={["pink", "pink"]}
               objectPosition={zinePhotos.portrait.objectPosition}
               fallbackLabel="Portrait coming soon"
-              fallbackClassName="bg-pink text-ink"
+              fallbackClassName="bg-pink text-black"
               sizes="(max-width: 1024px) 80vw, 28vw"
             />
             <span className="font-marker-note absolute -bottom-9 left-3 -rotate-3 text-lg text-acid">
@@ -111,7 +111,7 @@ export function ContactSection() {
           >
             DEKA
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-seashell pt-6 font-mono text-xs tracking-[0.12em] uppercase">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-white/25 pt-6 font-mono text-xs tracking-[0.12em] uppercase">
             <span>© 2026 {siteConfig.name} — Made by hand, mostly at night</span>
             <span className="hidden md:inline">Fuelled by 16 cups of coffee</span>
             <span>Zine edition</span>

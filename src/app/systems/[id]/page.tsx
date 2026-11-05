@@ -17,8 +17,8 @@ import { getCanonicalUrl } from "@/lib/site-url";
 const PAGE_THEMES = [
   { bg: "bg-hot", text: "text-white", tape: "pink" as const, edge: "text-hot" },
   { bg: "bg-cobalt", text: "text-white", tape: "white" as const, edge: "text-cobalt" },
-  { bg: "bg-acid", text: "text-ink", tape: "pink" as const, edge: "text-acid" },
-  { bg: "bg-pink", text: "text-ink", tape: "white" as const, edge: "text-pink" },
+  { bg: "bg-acid", text: "text-black", tape: "pink" as const, edge: "text-acid" },
+  { bg: "bg-pink", text: "text-black", tape: "white" as const, edge: "text-pink" },
 ];
 
 type PageProps = {
@@ -73,7 +73,7 @@ export default async function SystemPage({ params }: PageProps) {
           <FadeIn>
             <Link
               href="/#work"
-              className="group inline-flex items-center gap-2 rounded-full border-[3px] border-current px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-ink hover:text-acid hover:border-ink"
+              className="group inline-flex items-center gap-2 rounded-full border-[3px] border-current px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-void hover:text-acid hover:border-ink"
             >
               <span className="transition-transform group-hover:-translate-x-1">←</span>
               All projects
@@ -129,7 +129,7 @@ export default async function SystemPage({ params }: PageProps) {
 
       {/* Paper body */}
       <div className="relative bg-seashell">
-        <TornEdge position="top" className="text-seashell" seed={index + 2} />
+        <TornEdge position="top" className="text-white" seed={index + 2} />
 
         <div className="page-padding pt-16 pb-24 md:pt-24 md:pb-32">
           <FadeIn>

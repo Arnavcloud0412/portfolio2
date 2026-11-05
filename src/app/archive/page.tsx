@@ -24,11 +24,11 @@ export const metadata: Metadata = {
 export default function ArchivePage() {
   return (
     <div>
-      <header className="page-padding bg-acid pt-28 pb-16 md:pt-36 md:pb-24">
+      <header className="page-padding bg-void pt-28 pb-16 text-white md:pt-36 md:pb-24">
         <FadeIn>
           <Link
             href="/#archive"
-            className="group inline-flex items-center gap-2 rounded-full border-[3px] border-ink px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-ink hover:text-acid"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:border-[#cfff00] hover:bg-[#cfff00] hover:text-black"
           >
             <span className="transition-transform group-hover:-translate-x-1">←</span>
             Back home
@@ -36,15 +36,15 @@ export default function ArchivePage() {
         </FadeIn>
 
         <FadeIn delay={0.05}>
-          <p className="tape-label mt-12 mb-6 rotate-1">Everything, in one place</p>
+          <p className="tape-label mt-12 mb-6 rotate-1 text-[#cfff00]">Everything, in one place</p>
         </FadeIn>
 
         <FadeIn delay={0.1}>
           <h1 className="zine-mega relative inline-block text-[clamp(4.5rem,16vw,15rem)]">
-All my
+            All my
             <br />
-            projects
-            <ScribbleCircle className="pointer-events-none absolute -inset-x-6 -inset-y-4 h-[calc(100%+2rem)] w-[calc(100%+3rem)] text-hot" delay={0.5} />
+            <span className="text-[#cfff00]">projects</span>
+            <ScribbleCircle className="pointer-events-none absolute -inset-x-6 -inset-y-4 h-[calc(100%+2rem)] w-[calc(100%+3rem)] text-[#cfff00]/50" delay={0.5} />
           </h1>
         </FadeIn>
 

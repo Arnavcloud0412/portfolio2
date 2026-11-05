@@ -20,7 +20,7 @@ export function SystemInterfaceCapture({
         aspect="aspect-[16/10]"
         tape={[tape, "white"]}
         fallbackLabel={`Interface capture pending · Ref. ${id}`}
-        fallbackClassName="bg-acid text-ink"
+        fallbackClassName="bg-acid text-black"
         objectPosition="top"
         sizes="(max-width: 1024px) 90vw, 560px"
         priority

@@ -48,7 +48,7 @@ function DeploymentStrip({
         <button
           type="button"
           onClick={onClear}
-          className="shrink-0 rounded-full border-2 border-ink px-3 py-1 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors hover:bg-ink hover:text-acid"
+          className="shrink-0 rounded-full border border-white/25 px-3 py-1 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors hover:border-[#cfff00] hover:bg-[#cfff00] hover:text-black"
         >
           Clear ✕
         </button>
@@ -60,7 +60,7 @@ function DeploymentStrip({
             <Link
               key={project.id}
               href={project.href}
-              className="rounded-full border-2 border-ink bg-acid px-3 py-1.5 font-mono text-[11px] tracking-wide transition-transform hover:-rotate-2 hover:bg-hot hover:text-white"
+              className="rounded-full border border-black/20 bg-[#cfff00] px-3 py-1.5 font-mono text-[11px] tracking-wide text-black transition-transform hover:-rotate-2 hover:bg-white"
             >
               {project.id} · {project.title} ↗
             </Link>
@@ -91,7 +91,9 @@ function SkillChip({
       aria-pressed={isSelected}
       style={{ rotate: `${CHIP_ROTATIONS[index % CHIP_ROTATIONS.length]}deg` }}
       className={`wiggle-hover cursor-pointer border-2 border-ink px-3.5 py-2 font-mono text-xs tracking-wide transition-colors duration-150 md:text-sm ${
-        isSelected ? "bg-ink text-acid" : "bg-offwhite text-ink hover:bg-pink"
+        isSelected
+          ? "bg-[#cfff00] text-black"
+          : "bg-white/5 text-ink hover:bg-[#cfff00] hover:text-black"
       }`}
     >
       {skill}
@@ -115,32 +117,34 @@ export function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="relative scroll-mt-0 bg-acid text-ink">
-      <TornEdge position="top" className="text-acid" seed={17} />
+    <section id="skills" className="relative scroll-mt-0 bg-seashell text-ink">
+      <TornEdge position="top" className="text-seashell" seed={17} />
 
       <div className="section-block">
         <FadeIn>
-          <p className="tape-label mb-6 rotate-1">05 — What&apos;s in the bag</p>
+          <p className="tape-label mb-6 rotate-1 text-[#cfff00]">05 — What&apos;s in the bag</p>
         </FadeIn>
 
         <FadeIn delay={0.05}>
           <div className="relative inline-block">
-            <h2 className="zine-mega text-[clamp(5rem,16vw,15rem)]">Toolbox</h2>
-            <Star className="absolute -top-4 -right-12 h-16 w-16 rotate-12 text-hot md:-right-20 md:h-24 md:w-24" delay={0.5} />
+            <h2 className="zine-mega text-[clamp(5rem,16vw,15rem)]">
+              Tool<span className="text-[#cfff00]">box</span>
+            </h2>
+            <Star className="absolute -top-4 -right-12 h-16 w-16 rotate-12 text-[#cfff00] md:-right-20 md:h-24 md:w-24" delay={0.5} />
           </div>
-          <Squiggle className="mt-4 block h-4 w-48 text-ink md:w-72" delay={0.4} />
+          <Squiggle className="mt-4 block h-4 w-48 text-[#cfff00] md:w-72" delay={0.4} />
         </FadeIn>
       </div>
 
-      <div className="border-y-[3px] border-ink bg-ink py-5 text-seashell">
+      <div className="border-y border-white/15 bg-void py-5 text-white">
         <LogoLoop
           duration={45}
           items={stackLogos.map((name) => (
             <div
               key={name}
-              className="flex items-center gap-3 rounded-full border-2 border-seashell/40 px-5 py-2"
+              className="flex items-center gap-3 rounded-full border border-white/20 px-5 py-2"
             >
-              <TechLogo name={name} className="h-6 w-6 text-seashell" />
+              <TechLogo name={name} className="h-6 w-6 text-white" />
               <span className="font-mono text-sm tracking-wide whitespace-nowrap">{name}</span>
             </div>
           ))}
@@ -163,7 +167,7 @@ export function SkillsSection() {
                 }`}
               >
                 <h3 className="zine-display mb-3 flex items-center gap-2 text-2xl md:text-3xl">
-                  <span className="text-hot">✳</span>
+                  <span className="text-[#cfff00]">✳</span>
                   {category.title}
                 </h3>
                 <div className="flex flex-wrap gap-2.5">

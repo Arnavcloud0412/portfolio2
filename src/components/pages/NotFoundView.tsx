@@ -13,7 +13,7 @@ export function NotFoundView({ variant = "global" }: NotFoundViewProps) {
   const isSystem = variant === "system";
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-acid text-ink">
+    <div className="relative flex min-h-screen flex-col bg-acid text-black">
       <div className="page-padding relative flex flex-1 flex-col justify-center pt-32 pb-24">
         <FadeIn>
           <p className="tape-label mb-4 -rotate-2">
@@ -46,28 +46,28 @@ export function NotFoundView({ variant = "global" }: NotFoundViewProps) {
         <FadeIn delay={0.4} className="mt-10 flex flex-wrap items-center gap-4">
           <Link
             href="/"
-            className="group inline-flex items-center gap-3 rounded-full border-[3px] border-ink bg-ink px-7 py-4 font-mono text-xs font-medium tracking-[0.14em] text-acid uppercase transition-colors hover:bg-hot hover:text-white"
+            className="group inline-flex items-center gap-3 rounded-full border-[3px] border-ink bg-void px-7 py-4 font-mono text-xs font-medium tracking-[0.14em] text-acid uppercase transition-colors hover:bg-hot hover:text-white"
           >
             <span className="transition-transform group-hover:-translate-x-1">←</span>
             Back home
           </Link>
           <Link
             href={isSystem ? "/#work" : "/archive"}
-            className="rounded-full border-[3px] border-ink px-6 py-3.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-ink hover:text-acid"
+            className="rounded-full border-[3px] border-ink px-6 py-3.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-void hover:text-acid"
           >
             {isSystem ? "See my work" : "Browse all projects"}
           </Link>
           <Link
             href="/#contact"
-            className="rounded-full border-[3px] border-ink px-6 py-3.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-ink hover:text-acid"
+            className="rounded-full border-[3px] border-ink px-6 py-3.5 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-void hover:text-acid"
           >
             Say hi
           </Link>
         </FadeIn>
       </div>
 
-      <div className="relative bg-ink py-6 text-seashell">
-        <TornEdge position="top" className="text-ink" seed={29} />
+      <div className="relative bg-void py-6 text-white">
+        <TornEdge position="top" className="text-void" seed={29} />
         <p className="page-padding font-mono text-[11px] tracking-[0.14em] uppercase">
           {isSystem ? "Try projects 001 to 011" : "Error 404 · page not found"}
         </p>
