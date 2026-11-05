@@ -9,16 +9,17 @@ import { siteConfig } from "@/data/site";
 import { HERO_EASE, heroMotion } from "@/lib/hero-motion";
 import { scrollToId, setScrollLocked } from "@/lib/scroll";
 
-const SECTION_IDS = ["hero", "log", "work", "archive", "timeline", "skills", "about", "contact"];
+const SECTION_IDS = ["hero", "log", "work", "timeline", "skills", "about", "contact"];
 
 const NAV_ITEMS = siteConfig.nav.filter((item) => item.href !== "#contact");
 
-const MENU_COLORS = [
-  "bg-acid text-black",
-  "bg-hot text-white",
-  "bg-cobalt text-white",
-  "bg-pink text-black",
-  "bg-acid text-black",
+const MENU_BANDS = [
+  { bg: "bg-[#cfff00]", text: "text-black" },
+  { bg: "bg-hot", text: "text-white" },
+  { bg: "bg-white", text: "text-black" },
+  { bg: "bg-cobalt", text: "text-white" },
+  { bg: "bg-[#cfff00]", text: "text-black" },
+  { bg: "bg-pink", text: "text-black" },
 ];
 
 export function Header() {
@@ -27,6 +28,7 @@ export function Header() {
   const pageReady = usePageReady();
   const [activeSection, setActiveSection] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const isHomePage = pathname === "/";
 
   useEffect(() => {
@@ -51,6 +53,13 @@ export function Header() {
 
     return () => observers.forEach((o) => o.disconnect());
   }, [isHomePage]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!isHomePage) return;
@@ -94,13 +103,22 @@ export function Header() {
     router.push(`/${href}`);
   };
 
+  const activeLabel =
+    activeSection === "hero"
+      ? "Home"
+      : NAV_ITEMS.find((item) => item.href === `#${activeSection}`)?.label ??
+        siteConfig.nav.find((item) => item.href === `#${activeSection}`)?.label ??
+        activeSection;
+
   return (
     <>
-      <header className="pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-3 md:px-8 md:pt-6">
+      <header className="pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-3 md:px-6 md:pt-5 lg:px-8">
         <motion.div
-          className="nav-glass pointer-events-auto mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 rounded-full border border-white/15 px-3 py-2 md:gap-8 md:px-5 md:py-2.5"
-          initial={{ opacity: 0, y: -12 }}
-          animate={pageReady || !isHomePage ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
+          className={`site-header pointer-events-auto mx-auto flex max-w-7xl items-center gap-3 border px-2.5 py-2 transition-[background-color,border-color,box-shadow] duration-300 md:gap-5 md:px-3 md:py-2.5 ${
+            scrolled || menuOpen ? "site-header--solid" : "site-header--glass"
+          }`}
+          initial={{ opacity: 0, y: -14 }}
+          animate={pageReady || !isHomePage ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
           transition={{
             duration: 0.7,
             delay: pageReady && isHomePage ? heroMotion.chromeDelayS * 0.35 : 0,
@@ -115,19 +133,28 @@ export function Header() {
                 handleNavClick("#hero");
               }
             }}
-            className="group flex items-center gap-2.5 justify-self-start px-1 py-1 text-white transition-opacity hover:opacity-90"
+            className="group flex shrink-0 items-center gap-2.5 pr-1 text-white"
             aria-label={`${siteConfig.name} — home`}
           >
-            <span className="font-display text-[1.35rem] leading-none tracking-[0.04em] uppercase md:text-[1.5rem]">
+            <span className="flex h-9 w-9 items-center justify-center bg-[#cfff00] font-display text-[1.05rem] leading-none tracking-[0.04em] text-black uppercase transition-transform group-hover:scale-[1.04] md:h-10 md:w-10 md:text-[1.15rem]">
               {siteConfig.initials}
             </span>
-            <span className="hidden h-3.5 w-px bg-white/25 sm:block" aria-hidden />
-            <span className="hidden font-mono text-[10px] tracking-[0.22em] text-white/55 uppercase sm:inline">
-              {siteConfig.name}
+            <span className="hidden min-w-0 flex-col leading-none sm:flex">
+              <span className="font-mono text-[9px] tracking-[0.2em] text-white/45 uppercase">
+                Portfolio
+              </span>
+              <span className="mt-1 font-mono text-[11px] tracking-[0.16em] text-white uppercase">
+                {siteConfig.name}
+              </span>
             </span>
           </Link>
 
-          <nav className="hidden items-center justify-self-center gap-0.5 md:flex" aria-label="Primary">
+          <div className="mx-1 hidden h-7 w-px bg-white/15 md:block" aria-hidden />
+
+          <nav
+            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 md:flex"
+            aria-label="Primary"
+          >
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.replace("#", "");
               const isActive = isHomePage && activeSection === sectionId;
@@ -137,39 +164,45 @@ export function Header() {
                   key={item.href}
                   type="button"
                   onClick={() => handleNavClick(item.href)}
-                  className={`relative cursor-pointer px-3.5 py-2 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors duration-200 ${
-                    isActive ? "text-white" : "text-white/55 hover:text-white/90"
+                  className={`relative cursor-pointer px-3.5 py-2 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors duration-200 lg:px-4 ${
+                    isActive ? "text-black" : "text-white/55 hover:text-white"
                   }`}
                 >
-                  {item.label}
-                  <span
-                    aria-hidden
-                    className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-[#cfff00] transition-transform duration-300 ${
-                      isActive ? "scale-x-100" : "scale-x-0"
-                    }`}
-                  />
+                  {isActive ? (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 bg-[#cfff00]"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  ) : null}
+                  <span className="relative z-[1]">{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          <div className="flex items-center justify-end gap-2 justify-self-end">
+          <div className="ml-auto flex items-center gap-2 md:ml-0">
+            {isHomePage ? (
+              <p className="mr-1 hidden font-mono text-[9px] tracking-[0.18em] text-white/40 uppercase lg:block">
+                Now · {activeLabel}
+              </p>
+            ) : null}
+
             <button
               type="button"
               onClick={() => handleNavClick("#contact")}
-              className="hidden cursor-pointer items-center gap-2 rounded-full border border-[#cfff00]/55 bg-[#cfff00] px-5 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] text-black uppercase transition-all hover:border-white hover:bg-white sm:inline-flex"
+              className="hidden cursor-pointer items-center gap-2 border-[2px] border-[#cfff00] bg-[#cfff00] px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] text-black uppercase transition-colors hover:border-white hover:bg-white sm:inline-flex"
             >
               Let&apos;s talk
-              <span aria-hidden className="text-black/70">
-                ↗
-              </span>
+              <span aria-hidden>↗</span>
             </button>
+
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/5 backdrop-blur-sm md:hidden"
+              className="relative flex h-10 w-10 items-center justify-center border border-white/25 bg-white/5 md:hidden"
             >
               <span className="flex w-4 flex-col gap-1">
                 <span
@@ -197,28 +230,47 @@ export function Header() {
         {menuOpen && (
           <motion.div
             key="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col bg-void pt-24 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-black pt-[4.5rem] md:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
           >
+            <div className="flex items-center justify-between border-b border-white/15 px-5 py-3">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-white/45 uppercase">
+                Index
+              </p>
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[#cfff00] uppercase">
+                {siteConfig.location}
+              </p>
+            </div>
             <nav className="flex flex-1 flex-col" aria-label="Mobile">
-              {siteConfig.nav.map((item, i) => (
-                <button
-                  key={item.href}
-                  type="button"
-                  onClick={() => handleNavClick(item.href)}
-                  className={`flex flex-1 items-center justify-between border-t-[3px] border-ink px-6 text-left ${
-                    MENU_COLORS[i % MENU_COLORS.length]
-                  }`}
-                >
-                  <span className="zine-display text-5xl">{item.label}</span>
-                  <span className="font-mono text-xs tracking-[0.14em]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </button>
-              ))}
+              {siteConfig.nav.map((item, i) => {
+                const band = MENU_BANDS[i % MENU_BANDS.length];
+                const sectionId = item.href.replace("#", "");
+                const isActive = isHomePage && activeSection === sectionId;
+
+                return (
+                  <button
+                    key={item.href}
+                    type="button"
+                    onClick={() => handleNavClick(item.href)}
+                    className={`flex flex-1 items-center justify-between border-t-[3px] border-black px-5 text-left ${band.bg} ${band.text}`}
+                  >
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs tracking-[0.14em] opacity-60">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="zine-display text-[clamp(2.5rem,12vw,3.75rem)]">
+                        {item.label}
+                      </span>
+                    </span>
+                    <span className="font-mono text-xs tracking-[0.14em]">
+                      {isActive ? "●" : "→"}
+                    </span>
+                  </button>
+                );
+              })}
             </nav>
           </motion.div>
         )}

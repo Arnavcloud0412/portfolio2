@@ -65,24 +65,28 @@ export function HeroSection() {
     offset: ["start start", "end end"],
   });
 
+  // Timeline: shrink → name write → hold completed signature → then Info sheet rises.
   const scale = useTransform(
     scrollYProgress,
-    [0, 1],
-    reduce ? [1, 1] : [1, postcardScale]
+    [0, 0.48, 1],
+    reduce ? [1, 1, 1] : [1, postcardScale, postcardScale]
   );
-  const radius = useTransform(scrollYProgress, [0, 0.55, 1], [0, 0, 10]);
+  const radius = useTransform(scrollYProgress, [0, 0.32, 0.48, 1], [0, 0, 10, 10]);
   const shadow = useTransform(
     scrollYProgress,
-    [0, 0.45, 1],
+    [0, 0.28, 0.48, 1],
     [
       "0 0 0 rgba(0,0,0,0)",
       "0 0 0 rgba(0,0,0,0)",
       "0 18px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.12)",
+      "0 18px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.12)",
     ]
   );
+  // Only nudge the stage once the Info sheet actually starts covering.
+  const stageY = useTransform(scrollYProgress, [0.72, 1], [0, -48]);
 
-  // Signature stroke draws through the last stretch of the shrink → postcard.
-  const signatureDraw = useTransform(scrollYProgress, [0.52, 0.98], [0, 1]);
+  // Name finishes well before the rise window (~0.72+).
+  const signatureDraw = useTransform(scrollYProgress, [0.28, 0.5], [0, 1]);
 
   // Fog keeps drifting while the hero still fills the viewport; pause only once shrink is underway.
   useMotionValueEvent(scrollYProgress, "change", (value) => {
@@ -113,11 +117,11 @@ export function HeroSection() {
     <section
       id="hero"
       ref={trackRef}
-      className={`hero-shell relative bg-black text-white ${
-        reduce ? "h-[100svh] min-h-[100svh]" : "h-[240vh]"
+      className={`hero-shell relative z-0 bg-black text-white ${
+        reduce ? "h-[100svh] min-h-[100svh]" : "h-[360vh]"
       } ${fogPaused ? "is-shrinking" : ""}`}
     >
-      <div className="sticky top-0 flex h-[100svh] min-h-[100svh] items-center justify-center overflow-hidden bg-black">
+      <div className="sticky top-0 z-0 flex h-[100svh] min-h-[100svh] items-center justify-center overflow-hidden bg-black">
         <HeroTopoBackground />
 
         <motion.div
@@ -126,6 +130,7 @@ export function HeroSection() {
             scale: reduce ? 1 : scale,
             borderRadius: reduce ? 0 : radius,
             boxShadow: reduce ? undefined : shadow,
+            y: reduce ? 0 : stageY,
           }}
         >
           <h1 className="sr-only">Building the next</h1>
@@ -387,11 +392,17 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        <HeroPostcardSignature
-          drawProgress={signatureDraw}
-          postcardWidthPx={POSTCARD_WIDTH_PX}
-        />
+        <motion.div
+          className="pointer-events-none absolute inset-0 z-40"
+          style={{ y: reduce ? 0 : stageY }}
+        >
+          <HeroPostcardSignature
+            drawProgress={signatureDraw}
+            postcardWidthPx={POSTCARD_WIDTH_PX}
+          />
+        </motion.div>
       </div>
     </section>
   );
 }
+

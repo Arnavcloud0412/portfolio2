@@ -27,7 +27,7 @@ export default function ArchivePage() {
       <header className="page-padding bg-void pt-28 pb-16 text-white md:pt-36 md:pb-24">
         <FadeIn>
           <Link
-            href="/#archive"
+            href="/#work"
             className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:border-[#cfff00] hover:bg-[#cfff00] hover:text-black"
           >
             <span className="transition-transform group-hover:-translate-x-1">←</span>
