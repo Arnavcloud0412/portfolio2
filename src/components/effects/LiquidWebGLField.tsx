@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
+import { cappedDpr, shouldDrawFrame } from "@/lib/webgl-perf";
 
 const VERT = `
 attribute vec2 a_pos;
@@ -10,8 +11,9 @@ void main() {
 }
 `;
 
+// mediump + 3 octaves — ambient backdrop, not a hero sim
 const FRAG = `
-precision highp float;
+precision mediump float;
 uniform vec2 u_res;
 uniform float u_time;
 
@@ -34,7 +36,7 @@ float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.5;
   mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
-  for (int i = 0; i < 5; i++) {
+  for (int i = 0; i < 3; i++) {
     v += a * noise(p);
     p = m * p;
     a *= 0.5;
@@ -45,40 +47,26 @@ float fbm(vec2 p) {
 void main() {
   vec2 uv = gl_FragCoord.xy / u_res;
   vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
-  float t = u_time * 0.18;
+  float t = u_time * 0.16;
 
   vec2 q = vec2(
-    fbm(p * 1.4 + vec2(0.0, t)),
-    fbm(p * 1.4 + vec2(5.2, -t * 0.8))
+    fbm(p * 1.3 + vec2(0.0, t)),
+    fbm(p * 1.3 + vec2(5.2, -t * 0.8))
   );
-  vec2 r = vec2(
-    fbm(p * 2.1 + 4.0 * q + vec2(1.7, 9.2) + t * 0.35),
-    fbm(p * 2.1 + 4.0 * q + vec2(8.3, 2.8) - t * 0.25)
-  );
-  float f = fbm(p * 1.8 + 3.2 * r);
+  float f = fbm(p * 1.6 + 2.4 * q);
 
   vec3 c1 = vec3(0.81, 1.0, 0.0);
   vec3 c2 = vec3(0.55, 0.25, 0.95);
-  vec3 c3 = vec3(0.95, 0.75, 0.15);
-  vec3 c4 = vec3(0.2, 0.85, 0.9);
+  vec3 c3 = vec3(0.2, 0.85, 0.9);
 
   float band = smoothstep(0.28, 0.62, f);
-  float band2 = smoothstep(0.45, 0.78, r.x);
-  float band3 = smoothstep(0.35, 0.7, r.y);
-
+  float band2 = smoothstep(0.4, 0.75, q.x);
   vec3 col = mix(c2, c1, band);
-  col = mix(col, c3, band2 * 0.65);
-  col = mix(col, c4, band3 * 0.45);
+  col = mix(col, c3, band2 * 0.4);
 
-  float hi = pow(smoothstep(0.55, 0.9, f + r.x * 0.3), 2.2);
-  col += hi * 0.35;
-
-  float vig = smoothstep(1.35, 0.15, length(p * vec2(1.1, 0.95)));
+  float vig = smoothstep(1.35, 0.2, length(p * vec2(1.1, 0.95)));
   float mask = smoothstep(0.15, 0.75, f) * vig;
   col *= mask * 0.85;
-
-  float g = hash(gl_FragCoord.xy + t * 40.0) * 0.04;
-  col += g;
 
   float edge = smoothstep(0.0, 0.35, uv.y) * smoothstep(1.0, 0.55, uv.y);
   col *= 0.55 + 0.45 * edge;
@@ -99,7 +87,7 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   return shader;
 }
 
-/** Work section — iridescent liquid / oil-slick field. */
+/** Work section — iridescent liquid field (lightweight). */
 export function LiquidWebGLField({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
@@ -111,7 +99,10 @@ export function LiquidWebGLField({ className = "" }: { className?: string }) {
     const gl = canvas.getContext("webgl", {
       alpha: false,
       antialias: false,
+      depth: false,
+      stencil: false,
       powerPreference: "low-power",
+      desynchronized: true,
     });
     if (!gl) return;
 
@@ -143,13 +134,15 @@ export function LiquidWebGLField({ className = "" }: { className?: string }) {
 
     let raf = 0;
     const start = performance.now();
+    const lastDraw = { current: 0 };
     let visible = true;
     let running = false;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = cappedDpr(1);
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
+      if (w < 2 || h < 2) return;
       canvas.width = Math.max(1, Math.floor(w * dpr));
       canvas.height = Math.max(1, Math.floor(h * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -157,18 +150,20 @@ export function LiquidWebGLField({ className = "" }: { className?: string }) {
     };
 
     const frame = (now: number) => {
-      if (!visible) {
+      if (!visible || document.hidden) {
         running = false;
         return;
       }
+      raf = requestAnimationFrame(frame);
+      if (!shouldDrawFrame(lastDraw, now, 24)) return;
       gl.uniform1f(uTime, (now - start) / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      raf = requestAnimationFrame(frame);
     };
 
     const startLoop = () => {
-      if (running) return;
+      if (running || document.hidden) return;
       running = true;
+      lastDraw.current = 0;
       raf = requestAnimationFrame(frame);
     };
 
@@ -177,17 +172,23 @@ export function LiquidWebGLField({ className = "" }: { className?: string }) {
         visible = entry.isIntersecting;
         if (visible) startLoop();
       },
-      { threshold: 0.05 }
+      { threshold: 0.02, rootMargin: "10% 0px" }
     );
     io.observe(canvas);
 
+    const onVis = () => {
+      if (!document.hidden && visible) startLoop();
+    };
+
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", onVis);
     startLoop();
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVis);
       io.disconnect();
       gl.deleteProgram(program);
       gl.deleteShader(vs);

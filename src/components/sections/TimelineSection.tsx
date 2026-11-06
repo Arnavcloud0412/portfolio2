@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { FadeIn } from "@/components/motion/FadeIn";
-import Particles from "@/components/effects/Particles";
 import { TornEdge } from "@/components/zine/TornEdge";
 import { timeline, TRAJECTORY_START } from "@/data/site";
 
@@ -68,31 +67,7 @@ export function TimelineSection() {
       <TornEdge position="top" className="text-[#060706]" seed={11} />
 
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
-        {/* Sticky so the denser field covers the whole timeline while it scrolls */}
-        <div className="sticky top-0 h-[100svh] w-full">
-          <Particles
-            className="h-full w-full"
-            particleColors={["#cfff00", "#e8ff66", "#f3f3ef", "#a3b84a"]}
-            particleCount={220}
-            particleSpread={9}
-            speed={0.08}
-            particleBaseSize={74}
-            sizeRandomness={0.85}
-            cameraDistance={20}
-            alphaParticles
-            glow={0.55}
-            twinkle={0.35}
-            depthOfField={0.18}
-            connections={false}
-            moveParticlesOnHover={false}
-            clickBurst={false}
-            disableRotation={false}
-            drift="none"
-            intro={false}
-            opacity={0.9}
-            pixelRatio={1}
-          />
-        </div>
+        {/* Particles come from the shared PostWork field — avoid a second WebGL context here */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_12%_0%,rgba(207,255,0,0.04),transparent_55%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,6,0.2)_0%,rgba(6,7,6,0.03)_16%,rgba(6,7,6,0.04)_84%,rgba(6,7,6,0.28)_100%)]" />
       </div>

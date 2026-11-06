@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { shouldDrawFrame } from '@/lib/webgl-perf';
 
 const FOV = 0.32;
 const ORBIT = 9;
@@ -10,10 +11,10 @@ const HEIGHT = 1.7;
 const FREQUENCY = 0.45;
 const INTRO_SECONDS = 2.8;
 const MAX_PULSES = 4;
-const BLOOM_LEVELS = 4;
-const SCULPT_SIZE = 256;
+const BLOOM_LEVELS = 2;
+const SCULPT_SIZE = 128;
 const SCULPT_SPAN = 48;
-const MAX_CELLS = 200000;
+const MAX_CELLS = 48000;
 const SUN = [-0.81, 0.58, -0.02];
 export type TopographyDirection = 'forward' | 'backward' | 'left' | 'right';
 export type TopographyHoverEffect = 'lift' | 'trace' | 'light';
@@ -601,11 +602,9 @@ void main() {
 }`;
 
 const COMPOSITE = `#version 300 es
-precision highp float;
+precision mediump float;
 uniform sampler2D uBloom0;
 uniform sampler2D uBloom1;
-uniform sampler2D uBloom2;
-uniform sampler2D uBloom3;
 uniform vec2 uView;
 uniform float uGlow;
 uniform float uLightMode;
@@ -613,10 +612,8 @@ out vec4 outColor;
 
 void main() {
   vec2 uv = gl_FragCoord.xy / uView;
-  vec4 halo = texture(uBloom0, uv) * 0.4;
-  halo += texture(uBloom1, uv) * 0.3;
-  halo += texture(uBloom2, uv) * 0.2;
-  halo += texture(uBloom3, uv) * 0.1;
+  vec4 halo = texture(uBloom0, uv) * 0.55;
+  halo += texture(uBloom1, uv) * 0.45;
   if (uLightMode > 0.5) {
     outColor = halo * uGlow * 0.35;
     return;
@@ -846,14 +843,15 @@ const Topography = ({
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    const ratio = Math.min(settingsRef.current.dpr || window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(settingsRef.current.dpr || window.devicePixelRatio || 1, 1);
     const gl = canvas?.getContext('webgl2', {
       alpha: true,
       premultipliedAlpha: true,
-      antialias: ratio < 1.5,
+      antialias: false,
       depth: true,
       stencil: false,
-      powerPreference: 'high-performance'
+      powerPreference: 'low-power',
+      desynchronized: true
     });
     if (!container || !canvas || !gl) return undefined;
 
@@ -865,13 +863,15 @@ const Topography = ({
       settingsRef.current.clickEffect === 'peak';
 
     const terrain = link(gl, terrainVertex(floatTargets), terrainFragment(floatTargets));
+    const wantsBloom = settingsRef.current.glow > 0.001;
     const fieldProgram = floatTargets ? link(gl, FULLSCREEN, FIELD) : null;
     const sculptProgram = wantsPointer && floatTargets ? link(gl, FULLSCREEN, SCULPT) : null;
-    const downProgram = link(gl, FULLSCREEN, DOWNSAMPLE);
-    const blurProgram = link(gl, FULLSCREEN, BLUR);
-    const compositeProgram = link(gl, FULLSCREEN, COMPOSITE);
+    const downProgram = wantsBloom ? link(gl, FULLSCREEN, DOWNSAMPLE) : null;
+    const blurProgram = wantsBloom ? link(gl, FULLSCREEN, BLUR) : null;
+    const compositeProgram = wantsBloom ? link(gl, FULLSCREEN, COMPOSITE) : null;
     const markerProgram = link(gl, MARKER_VERTEX, MARKER_FRAGMENT);
-    if (!terrain || !downProgram || !blurProgram || !compositeProgram || !markerProgram) return undefined;
+    if (!terrain || !markerProgram) return undefined;
+    if (wantsBloom && (!downProgram || !blurProgram || !compositeProgram)) return undefined;
 
     const onContextLost = (event: Event) => event.preventDefault();
     const onContextRestored = () => setGeneration(value => value + 1);
@@ -916,8 +916,10 @@ const Topography = ({
       }
     };
 
-    const source = createTarget();
-    const levels = Array.from({ length: BLOOM_LEVELS }, () => [createTarget(), createTarget()]);
+    const source = wantsBloom ? createTarget() : null;
+    const levels = wantsBloom
+      ? Array.from({ length: BLOOM_LEVELS }, () => [createTarget(), createTarget()])
+      : [];
     const sculpt = sculptProgram
       ? [0, 1].map(() => {
           const texture = createTexture(SCULPT_SIZE, SCULPT_SIZE, gl.RG16F, gl.REPEAT);
@@ -1000,6 +1002,7 @@ const Topography = ({
     state.rise = smoother(state.intro);
     let raf = 0;
     let last = 0;
+    const lastDraw = { current: 0 };
     let visible = true;
     let quiet = 0;
 
@@ -1276,7 +1279,13 @@ const Topography = ({
         gl.disable(gl.DEPTH_TEST);
       };
 
-      const bloom = s.glow > 0.001;
+      const bloom =
+        wantsBloom &&
+        source &&
+        s.glow > 0.001 &&
+        downProgram &&
+        blurProgram &&
+        compositeProgram;
       if (bloom) {
         const width = Math.max(1, Math.round(view.width / 2));
         const targetHeight = Math.max(1, Math.round(view.height / 2));
@@ -1317,7 +1326,7 @@ const Topography = ({
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       drawTerrain(view.ratio, canvas.width, canvas.height, 1);
 
-      if (bloom) {
+      if (bloom && compositeProgram) {
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.useProgram(compositeProgram.program);
         const c = compositeProgram.uniforms;
@@ -1398,7 +1407,7 @@ const Topography = ({
       resizeRetries = 0;
       view.width = width;
       view.height = height;
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 1);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       render();
@@ -1408,9 +1417,14 @@ const Topography = ({
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      // Keep the loop alive, but only paint ~24fps for ambient terrain.
+      if (state.intro >= 1 && !shouldDrawFrame(lastDraw, now, 24)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       if (s.dpr !== sizedDpr) resize();
-      const dt = last ? clamp((now - last) / 1000, 0, 1 / 20) : 1 / 60;
+      const dt = last ? clamp((now - last) / 1000, 0, 1 / 18) : 1 / 24;
       last = now;
 
       if (!s.intro || reduce) state.intro = 1;
@@ -1643,7 +1657,7 @@ const Topography = ({
       window.removeEventListener('resize', onScrollWake);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
-      [source, ...levels.flat()].forEach(target => {
+      [...(source ? [source] : []), ...levels.flat()].forEach(target => {
         if (target.texture) gl.deleteTexture(target.texture);
         if (target.depth) gl.deleteRenderbuffer(target.depth);
         gl.deleteFramebuffer(target.framebuffer);

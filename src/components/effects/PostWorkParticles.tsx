@@ -2,7 +2,7 @@
 
 import Particles from "@/components/effects/Particles";
 
-/** Sticky React Bits particle field for everything below Work. */
+/** Sticky React Bits particle field for everything below Work — single shared context. */
 export function PostWorkParticles() {
   // No overflow-hidden on the wrapper — it breaks sticky pinning and clips on fast scroll.
   return (
@@ -11,23 +11,23 @@ export function PostWorkParticles() {
         <Particles
           className="h-full w-full"
           particleColors={["#cfff00", "#e8ff66", "#f3f3ef", "#a3b84a"]}
-          particleCount={140}
-          particleSpread={11}
-          speed={0.07}
-          particleBaseSize={68}
-          sizeRandomness={0.8}
-          cameraDistance={22}
+          particleCount={100}
+          particleSpread={12}
+          speed={0.06}
+          particleBaseSize={64}
+          sizeRandomness={0.75}
+          cameraDistance={24}
           alphaParticles
-          glow={0.5}
-          twinkle={0.3}
-          depthOfField={0.2}
+          glow={0.35}
+          twinkle={0.25}
+          depthOfField={0.12}
           connections={false}
           moveParticlesOnHover={false}
           clickBurst={false}
           disableRotation={false}
           drift="none"
           intro={false}
-          opacity={0.8}
+          opacity={0.75}
           pixelRatio={1}
         />
       </div>

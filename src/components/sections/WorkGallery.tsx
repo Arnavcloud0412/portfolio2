@@ -113,21 +113,21 @@ function GalleryFieldBg() {
       {/* React Bits Topography — demo look, cursor off */}
       <Topography
         color="#cfff00"
-        lineCount={22}
-        lineWidth={1.2}
+        lineCount={14}
+        lineWidth={1.15}
         majorLines
-        elevation={1}
-        foreground={0.2}
-        scale={1}
-        detail={0.35}
+        elevation={0.95}
+        foreground={0.22}
+        scale={1.05}
+        detail={0.2}
         tilt={32}
-        speed={0.25}
+        speed={0.16}
         direction="forward"
-        morph={0.2}
-        glow={0.6}
-        depthOfField={0.4}
-        fog={0.35}
-        brightness={1}
+        morph={0.12}
+        glow={0}
+        depthOfField={0.15}
+        fog={0.4}
+        brightness={0.95}
         opacity={1}
         mouseInteraction={false}
         clickEffect="none"

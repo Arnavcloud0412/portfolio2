@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
+import { cappedDpr, shouldDrawFrame } from "@/lib/webgl-perf";
 
 /**
  * Quick Info backdrop — signal / aurora field.
@@ -17,7 +18,7 @@ void main() {
 `;
 
 const FRAG = `
-precision highp float;
+precision mediump float;
 uniform vec2 u_res;
 uniform float u_time;
 
@@ -39,7 +40,7 @@ float noise(vec2 p) {
 float fbm(vec2 p) {
   float v = 0.0;
   float a = 0.55;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 3; i++) {
     v += a * noise(p);
     p *= 2.05;
     a *= 0.5;
@@ -130,7 +131,10 @@ export function InfoWebGLField({ className = "" }: { className?: string }) {
     const gl = canvas.getContext("webgl", {
       alpha: false,
       antialias: false,
+      depth: false,
+      stencil: false,
       powerPreference: "low-power",
+      desynchronized: true,
     });
     if (!gl) return;
 
@@ -162,13 +166,15 @@ export function InfoWebGLField({ className = "" }: { className?: string }) {
 
     let raf = 0;
     const start = performance.now();
+    const lastDraw = { current: 0 };
     let visible = true;
     let running = false;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = cappedDpr(1);
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
+      if (w < 2 || h < 2) return;
       canvas.width = Math.max(1, Math.floor(w * dpr));
       canvas.height = Math.max(1, Math.floor(h * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -176,18 +182,20 @@ export function InfoWebGLField({ className = "" }: { className?: string }) {
     };
 
     const frame = (now: number) => {
-      if (!visible) {
+      if (!visible || document.hidden) {
         running = false;
         return;
       }
+      raf = requestAnimationFrame(frame);
+      if (!shouldDrawFrame(lastDraw, now, 24)) return;
       gl.uniform1f(uTime, (now - start) / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      raf = requestAnimationFrame(frame);
     };
 
     const startLoop = () => {
-      if (running) return;
+      if (running || document.hidden) return;
       running = true;
+      lastDraw.current = 0;
       raf = requestAnimationFrame(frame);
     };
 
@@ -196,17 +204,23 @@ export function InfoWebGLField({ className = "" }: { className?: string }) {
         visible = entry.isIntersecting;
         if (visible) startLoop();
       },
-      { threshold: 0.05 }
+      { threshold: 0.02, rootMargin: "10% 0px" }
     );
     io.observe(canvas);
 
+    const onVis = () => {
+      if (!document.hidden && visible) startLoop();
+    };
+
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", onVis);
     startLoop();
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVis);
       io.disconnect();
       gl.deleteProgram(program);
       gl.deleteShader(vs);

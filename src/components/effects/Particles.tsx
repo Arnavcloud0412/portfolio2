@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { cappedDpr, shouldDrawFrame } from '@/lib/webgl-perf';
 
 export type ParticlesShape = 'circle' | 'square' | 'ring' | 'sparkle';
 export type ParticlesHoverEffect = 'parallax' | 'repel' | 'attract';
@@ -429,7 +430,9 @@ const Particles = ({
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
+      powerPreference: 'low-power',
+      desynchronized: true
     });
     if (!container || !canvas || !gl) return undefined;
 
@@ -528,6 +531,7 @@ const Particles = ({
     };
     let raf = 0;
     let last = 0;
+    const lastDraw = { current: 0 };
     let visible = true;
 
     const rebuild = (s: Settings) => {
@@ -792,8 +796,11 @@ const Particles = ({
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      raf = requestAnimationFrame(frame);
+      // Ambient particle fields don't need 60fps.
+      if (!shouldDrawFrame(lastDraw, now, 24)) return;
       const s = settingsRef.current;
-      const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
+      const dt = last ? clamp((now - last) / 1000, 0.0005, 0.08) : 1 / 24;
       last = now;
       if (s.paused) {
         state.reveal = 1;
@@ -825,12 +832,12 @@ const Particles = ({
       else if (state.reveal < 1) state.reveal = Math.min(1, state.reveal + dt / INTRO_SECONDS);
 
       render();
-      raf = requestAnimationFrame(frame);
     };
 
     const wake = () => {
       if (!raf && visible && !document.hidden) {
         last = 0;
+        lastDraw.current = 0;
         raf = requestAnimationFrame(frame);
       }
     };
@@ -849,7 +856,7 @@ const Particles = ({
         return;
       }
       resizeRetries = 0;
-      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const ratio = cappedDpr(s.dpr ?? 1);
       view.width = width;
       view.height = height;
       canvas.width = Math.max(1, Math.round(width * ratio));
