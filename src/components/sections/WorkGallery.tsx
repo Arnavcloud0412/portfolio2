@@ -108,7 +108,7 @@ export function WorkGallery({ systems }: Props) {
 
 function GalleryFieldBg() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#03050a]" aria-hidden>
+    <div className="pointer-events-none absolute inset-0 z-0 bg-[#03050a]" aria-hidden>
       {/* React Bits Topography — demo look, cursor off */}
       <Topography
         color="#cfff00"

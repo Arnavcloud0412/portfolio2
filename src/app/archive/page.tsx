@@ -9,14 +9,14 @@ import { getCanonicalUrl } from "@/lib/site-url";
 export const metadata: Metadata = {
   title: "Complete Archive",
   description:
-    "Full index of documented systems — flagship platforms, experiments, and side quests from 001 to 011.",
+    "Full index of documented systems — flagship platforms, experiments, and side quests from 001 to 016.",
   alternates: {
     canonical: getCanonicalUrl("/archive"),
   },
   openGraph: {
     title: "Complete Archive · Arnav Deka",
     description:
-      "Full index of documented systems — flagship platforms, experiments, and side quests from 001 to 011.",
+      "Full index of documented systems — flagship platforms, experiments, and side quests from 001 to 016.",
     url: getCanonicalUrl("/archive"),
   },
 };

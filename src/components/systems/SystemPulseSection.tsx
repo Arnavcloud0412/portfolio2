@@ -114,31 +114,33 @@ export function SystemPulseSection({ highlight }: { highlight: SystemHighlight }
                 className="h-full w-full"
                 style={{
                   backgroundImage:
-                    "linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px)",
+                    "linear-gradient(rgba(0,0,0,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.12) 1px, transparent 1px)",
                   backgroundSize: "20px 20px",
                 }}
               />
             </div>
 
             <div className="relative flex items-start justify-between gap-4">
-              <div className="rounded-sm border border-line bg-seashell p-2 transition-colors duration-300 group-hover:border-ink/35">
+              <div className="rounded-sm border border-line bg-seashell p-2 text-current transition-colors duration-300 group-hover:border-black/35 group-hover:bg-[#cfff00]">
                 <ModuleWireIcon index={i} />
               </div>
-              <span className="font-mono text-[10px] tracking-[0.16em] text-ink-faint uppercase">
+              <span className="font-mono text-[10px] tracking-[0.16em] text-ink-faint uppercase transition-colors group-hover:text-black/55">
                 Feature {String(i + 1).padStart(2, "0")}
               </span>
             </div>
 
-            <h4 className="relative mt-5 text-base font-medium tracking-tight text-ink md:text-lg">
+            <h4 className="relative mt-5 text-base font-medium tracking-tight text-ink transition-colors group-hover:text-black md:text-lg">
               {mod.title}
             </h4>
-            <p className="relative mt-2 text-sm leading-relaxed text-ink-muted">{mod.detail}</p>
+            <p className="relative mt-2 text-sm leading-relaxed text-ink-muted transition-colors group-hover:text-black/75">
+              {mod.detail}
+            </p>
 
-            <div className="relative mt-5 border-t border-line pt-3">
-              <span className="font-mono text-[10px] tracking-[0.14em] text-ink-faint uppercase">
+            <div className="relative mt-5 border-t border-line pt-3 transition-colors group-hover:border-black/25">
+              <span className="font-mono text-[10px] tracking-[0.14em] text-ink-faint uppercase transition-colors group-hover:text-black/55">
                 How it helps
               </span>
-              <span className="ml-2 inline-block translate-x-0 text-ink-faint transition-transform duration-300 group-hover:translate-x-1">
+              <span className="ml-2 inline-block translate-x-0 text-ink-faint transition-all duration-300 group-hover:translate-x-1 group-hover:text-black/55">
                 →
               </span>
             </div>

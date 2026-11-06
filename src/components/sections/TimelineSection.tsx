@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { Arrow, Star } from "@/components/zine/Doodles";
-import { TapedPhoto } from "@/components/zine/TapedPhoto";
+import Particles from "@/components/effects/Particles";
 import { TornEdge } from "@/components/zine/TornEdge";
 import { timeline, TRAJECTORY_START } from "@/data/site";
-import { zinePhotos } from "@/data/zine-photos";
 
 function MissionClock() {
   const [elapsed, setElapsed] = useState({ years: 0, months: 0 });
@@ -24,8 +22,8 @@ function MissionClock() {
   }, []);
 
   return (
-    <span className="inline-block rotate-1 border-2 border-white px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase">
-      Clocked in: {String(elapsed.years).padStart(2, "0")}Y{" "}
+    <span className="inline-block -rotate-1 border border-[#cfff00]/35 bg-[#cfff00]/10 px-3.5 py-2 font-mono text-[11px] tracking-[0.18em] text-[#cfff00] uppercase md:text-xs">
+      Clocked in · {String(elapsed.years).padStart(2, "0")}Y{" "}
       {String(elapsed.months).padStart(2, "0")}M and running
     </span>
   );
@@ -66,22 +64,52 @@ function formatDateColumn(date: string) {
 
 export function TimelineSection() {
   return (
-    <section id="timeline" className="relative scroll-mt-0 bg-void text-white">
-      <TornEdge position="top" className="text-void" seed={11} />
+    <section id="timeline" className="timeline-field relative scroll-mt-0 overflow-x-clip text-white">
+      <TornEdge position="top" className="text-[#060706]" seed={11} />
 
-      <div className="section-block">
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+        {/* Sticky so the denser field covers the whole timeline while it scrolls */}
+        <div className="sticky top-0 h-[100svh] w-full">
+          <Particles
+            className="h-full w-full"
+            particleColors={["#cfff00", "#e8ff66", "#f3f3ef", "#a3b84a"]}
+            particleCount={340}
+            particleSpread={8.5}
+            speed={0.09}
+            particleBaseSize={82}
+            sizeRandomness={0.95}
+            cameraDistance={19}
+            alphaParticles
+            glow={0.65}
+            twinkle={0.42}
+            depthOfField={0.2}
+            connections={false}
+            moveParticlesOnHover={false}
+            clickBurst={false}
+            disableRotation={false}
+            drift="none"
+            intro={false}
+            opacity={1}
+            pixelRatio={1}
+          />
+        </div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_12%_0%,rgba(207,255,0,0.04),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,7,6,0.2)_0%,rgba(6,7,6,0.03)_16%,rgba(6,7,6,0.04)_84%,rgba(6,7,6,0.28)_100%)]" />
+      </div>
+
+      <div className="section-block relative z-[1]">
         <FadeIn>
-          <p className="mb-8 inline-block -rotate-2 border border-[#cfff00]/40 bg-[#cfff00]/10 px-3 py-1 font-mono text-xs tracking-[0.14em] text-[#cfff00] uppercase">
+          <p className="mb-8 inline-block -rotate-2 border border-[#cfff00]/35 bg-[#cfff00]/10 px-3 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#cfff00] uppercase">
             04 — My story so far
           </p>
         </FadeIn>
 
-        <div className="mb-16 flex flex-wrap items-end justify-between gap-6 md:mb-24">
+        <div className="mb-16 flex flex-wrap items-end justify-between gap-8 md:mb-24 md:gap-10">
           <FadeIn delay={0.05}>
-            <h2 className="zine-mega text-[clamp(4.5rem,15vw,14rem)]">
+            <h2 className="timeline-title zine-mega text-[clamp(3.75rem,13vw,11rem)]">
               How I
               <br />
-              got here
+              <span className="text-white/90">got here</span>
             </h2>
           </FadeIn>
           <FadeIn delay={0.2}>
@@ -89,92 +117,65 @@ export function TimelineSection() {
           </FadeIn>
         </div>
 
-        <div className="grid gap-16 lg:grid-cols-[1fr_22rem] lg:gap-20 xl:grid-cols-[1fr_26rem]">
-          <ol className="divide-y-[3px] divide-white border-y-[3px] border-white">
-            {timeline.map((entry) => {
-              const date = formatDateColumn(entry.date);
+        <ol className="max-w-5xl border-y border-white/15">
+          {timeline.map((entry, index) => {
+            const date = formatDateColumn(entry.date);
 
-              return (
-                <li key={entry.date + entry.role}>
-                  <FadeIn>
-                    <article className="grid gap-5 py-10 md:grid-cols-[9rem_1fr] md:gap-10 md:py-12">
-                      <div className="zine-display leading-[0.95]">
-                        {date.kind === "year-only" && (
-                          <>
-                            <span className="block font-mono text-xs tracking-[0.14em] opacity-70">
-                              SCHOOL
-                            </span>
-                            <span className="block text-5xl">{date.year}</span>
-                          </>
-                        )}
-                        {date.kind === "single" && (
-                          <>
-                            <span className="block font-mono text-xs tracking-[0.14em] opacity-70">
-                              {date.month}
-                            </span>
-                            <span className="block text-5xl">{date.year}</span>
-                          </>
-                        )}
-                        {date.kind === "range" && (
-                          <>
-                            <span className="block font-mono text-xs tracking-[0.14em] opacity-70">
-                              {date.startMonth} {date.startYear}
-                            </span>
-                            <span className="block text-3xl opacity-60">↓</span>
-                            <span className="block font-mono text-xs tracking-[0.14em] opacity-70">
-                              {date.endMonth}
-                            </span>
-                            <span className="block text-5xl">{date.endYear}</span>
-                          </>
-                        )}
-                      </div>
+            return (
+              <li
+                key={entry.date + entry.role}
+                className="border-b border-white/12 last:border-b-0"
+              >
+                <FadeIn delay={Math.min(index * 0.04, 0.2)}>
+                  <article className="grid gap-6 py-12 md:grid-cols-[10.5rem_minmax(0,1fr)] md:gap-12 md:py-14 lg:py-16">
+                    <div className="timeline-date">
+                      {date.kind === "year-only" && (
+                        <>
+                          <span className="timeline-date__meta">School</span>
+                          <span className="timeline-date__year">{date.year}</span>
+                        </>
+                      )}
+                      {date.kind === "single" && (
+                        <>
+                          <span className="timeline-date__meta">{date.month}</span>
+                          <span className="timeline-date__year">{date.year}</span>
+                        </>
+                      )}
+                      {date.kind === "range" && (
+                        <>
+                          <span className="timeline-date__meta">
+                            {date.startMonth} {date.startYear}
+                          </span>
+                          <span className="timeline-date__rule" aria-hidden />
+                          <span className="timeline-date__meta">{date.endMonth}</span>
+                          <span className="timeline-date__year">{date.endYear}</span>
+                        </>
+                      )}
+                    </div>
 
-                      <div>
-                        <p className="font-mono text-xs tracking-[0.12em] uppercase opacity-80">
-                          ↳ {entry.location}
-                        </p>
-                        <h3 className="zine-display mt-3 text-[clamp(2rem,4vw,3.25rem)]">
-                          {entry.role}
-                        </h3>
-                        <ul className="mt-5 max-w-2xl space-y-2 text-base leading-relaxed md:text-lg">
-                          {entry.highlights.map((item) => (
-                            <li key={item} className="flex gap-3">
-                              <span className="mt-2.5 h-2 w-2 shrink-0 rotate-45 bg-acid" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </article>
-                  </FadeIn>
-                </li>
-              );
-            })}
-          </ol>
-
-          <aside className="relative hidden lg:block">
-            <div className="sticky top-32">
-              <FadeIn delay={0.2} direction="left">
-                <TapedPhoto
-                  src={zinePhotos.trajectory.src}
-                  alt={zinePhotos.trajectory.alt}
-                  rotate={-3}
-                  aspect="aspect-[3/4]"
-                  grayscale
-                  halftone
-                  tape={["pink", "white"]}
-                  objectPosition={zinePhotos.trajectory.objectPosition}
-                  sizes="26rem"
-                />
-              </FadeIn>
-              <span className="font-marker-note absolute -bottom-12 left-6 -rotate-3 text-xl">
-                the long way round
-              </span>
-              <Arrow className="absolute -bottom-10 left-52 h-12 w-12 -rotate-12 text-acid" delay={0.6} />
-              <Star className="absolute -top-8 -right-4 h-14 w-14 rotate-12 text-acid" delay={0.4} />
-            </div>
-          </aside>
-        </div>
+                    <div className="min-w-0">
+                      <p className="timeline-location">↳ {entry.location}</p>
+                      <h3 className="timeline-role zine-display mt-4">
+                        {entry.role}
+                      </h3>
+                      <ul className="timeline-highlights mt-7 max-w-2xl space-y-4">
+                        {entry.highlights.map((item) => (
+                          <li key={item} className="flex gap-3.5">
+                            <span
+                              className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rotate-45 bg-[#cfff00]"
+                              aria-hidden
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </FadeIn>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

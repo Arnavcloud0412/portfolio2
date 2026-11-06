@@ -173,6 +173,74 @@ export const systemHighlights: Record<string, SystemHighlight> = {
       { title: "Recommend", detail: "Actionable suggestions returned." },
     ],
   },
+  "012": {
+    headline: "Editorial boutique energy — sarees, jewellery, purses in limited runs.",
+    metrics: [
+      { value: "3", label: "Collection pillars" },
+      { value: "Editorial", label: "Visual language" },
+    ],
+    modules: [
+      { title: "Collections", detail: "Sarees, jewellery, and purses curated together." },
+      { title: "Lookbook", detail: "Full-bleed photography with quiet type." },
+      { title: "Explore", detail: "Direct path into the collection." },
+      { title: "Brand", detail: "Palette and motion matched to the atelier." },
+    ],
+  },
+  "013": {
+    headline: "Raw financials in. Defensible forecasts out.",
+    metrics: [
+      { value: "3", label: "Linked statements" },
+      { value: "<40ms", label: "Recalc target" },
+      { value: "DCF", label: "WACC + MoS" },
+    ],
+    modules: [
+      { title: "Ingest", detail: "Company financials pulled into the terminal." },
+      { title: "Link", detail: "Income, balance sheet, and cash flow stay synced." },
+      { title: "Forecast", detail: "Driver-based scenarios flexed in-browser." },
+      { title: "Value", detail: "WACC and DCF with inspectable assumptions." },
+    ],
+  },
+  "014": {
+    headline: "Real market mechanics. Zero real money.",
+    metrics: [
+      { value: "Live", label: "NSE & BSE data" },
+      { value: "Virtual", label: "Portfolio capital" },
+      { value: "Ranks", label: "Competition boards" },
+    ],
+    modules: [
+      { title: "Trade", detail: "Virtual orders against live quotes." },
+      { title: "Portfolio", detail: "Holdings, P&L, and performance charts." },
+      { title: "Compete", detail: "Leaderboards for campus challenges." },
+      { title: "Learn", detail: "Market feel without capital risk." },
+    ],
+  },
+  "015": {
+    headline: "Every market in one terminal — still risk-free.",
+    metrics: [
+      { value: "5+", label: "Asset classes" },
+      { value: "Live", label: "Cross-market ticks" },
+      { value: "One", label: "Portfolio view" },
+    ],
+    modules: [
+      { title: "Markets", detail: "Equities, crypto, commodities, FX, funds." },
+      { title: "Watchlist", detail: "Cross-asset tracking in one rail." },
+      { title: "Allocate", detail: "Portfolio analytics across classes." },
+      { title: "Simulate", detail: "Trades stay virtual end-to-end." },
+    ],
+  },
+  "016": {
+    headline: "Your first chapter starts here — Tropiverse '26.",
+    metrics: [
+      { value: "1", label: "Campus night" },
+      { value: "RSVP", label: "Streamlined join path" },
+    ],
+    modules: [
+      { title: "Story", detail: "Tropical Freshers' framing for new students." },
+      { title: "Details", detail: "Date, time, venue, theme in one glance." },
+      { title: "RSVP", detail: "Direct confirm without form maze." },
+      { title: "Brand", detail: "Student Life × Pillai University." },
+    ],
+  },
 };
 
 export function getSystemHighlight(id: string): SystemHighlight | undefined {

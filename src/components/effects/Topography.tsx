@@ -1382,11 +1382,22 @@ const Topography = ({
 
     let sizedDpr = settingsRef.current.dpr;
 
+    let resizeRetries = 0;
     const resize = () => {
       const s = settingsRef.current;
       sizedDpr = s.dpr;
-      view.width = Math.max(1, container.clientWidth);
-      view.height = Math.max(1, container.clientHeight);
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      if (width < 2 || height < 2) {
+        if (resizeRetries < 90) {
+          resizeRetries += 1;
+          requestAnimationFrame(resize);
+        }
+        return;
+      }
+      resizeRetries = 0;
+      view.width = width;
+      view.height = height;
       view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
@@ -1566,14 +1577,40 @@ const Topography = ({
       wake();
     };
 
-    const onVisibility = () => wake();
+    const onVisibility = () => {
+      if (!document.hidden) {
+        visible = true;
+        resize();
+        wake();
+      }
+    };
+
+    const onScrollWake = () => {
+      if (!visible) {
+        const rect = container.getBoundingClientRect();
+        visible =
+          rect.bottom > 0 &&
+          rect.top < (window.innerHeight || 0) &&
+          rect.right > 0 &&
+          rect.left < (window.innerWidth || 0);
+      }
+      if (visible) wake();
+    };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    const intersection = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-      if (visible) wake();
-    });
+    const intersection = new IntersectionObserver(
+      entries => {
+        const hit = entries.some(entry => entry.isIntersecting || entry.intersectionRatio > 0);
+        visible = hit;
+        if (hit) {
+          last = 0;
+          resize();
+          wake();
+        }
+      },
+      { root: null, rootMargin: '80% 0px 80% 0px', threshold: 0 }
+    );
     intersection.observe(container);
     if (wantsPointer) {
       window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -1583,7 +1620,10 @@ const Topography = ({
       document.documentElement.addEventListener('pointerleave', onPointerLeave);
     }
     document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('scroll', onScrollWake, { passive: true });
+    window.addEventListener('resize', onScrollWake, { passive: true });
     resize();
+    wake();
     wakeRef.current = wake;
 
     return () => {
@@ -1599,6 +1639,8 @@ const Topography = ({
         document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       }
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('scroll', onScrollWake);
+      window.removeEventListener('resize', onScrollWake);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
       [source, ...levels.flat()].forEach(target => {
@@ -1618,7 +1660,7 @@ const Topography = ({
       [terrain, fieldProgram, sculptProgram, downProgram, blurProgram, compositeProgram, markerProgram].forEach(
         program => program && gl.deleteProgram(program.program)
       );
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      // Avoid force-losing the context — fast remounts / HMR were blanking the field.
     };
   }, [generation]);
 

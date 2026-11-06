@@ -1,30 +1,38 @@
 "use client";
 
-import { CockpitIllustration } from "@/components/illustrations/Illustrations";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { Arrow, ScribbleCircle } from "@/components/zine/Doodles";
-import { Tape } from "@/components/zine/Tape";
-import { siteConfig } from "@/data/site";
+import { Arrow, Burst } from "@/components/zine/Doodles";
+import { TapedPhoto } from "@/components/zine/TapedPhoto";
+import { zinePhotos } from "@/data/zine-photos";
+import { stickerAssetSrc } from "@/lib/sticker-asset";
 
 export function AboutSection() {
   return (
-    <section id="about" className="section-block relative scroll-mt-0 overflow-hidden bg-seashell">
-      <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+    <section id="about" className="section-block relative scroll-mt-0 overflow-x-clip bg-transparent">
+      <div
+        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(6,7,6,0.4)_0%,rgba(6,7,6,0.15)_40%,rgba(6,7,6,0.45)_100%)]"
+        aria-hidden
+      />
+      <div className="relative z-[1] grid items-start gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20 xl:gap-24">
         <div>
           <FadeIn>
-            <p className="tape-label mb-6 -rotate-1">06 — About me</p>
+            <p className="mb-7 inline-block -rotate-1 border border-[#cfff00]/35 bg-[#cfff00]/10 px-3 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#cfff00] uppercase">
+              06 — About me
+            </p>
           </FadeIn>
 
           <FadeIn delay={0.05}>
-            <h2 className="zine-mega mb-8 text-[clamp(4rem,11vw,9.5rem)] md:mb-10">
+            <h2 className="about-title zine-mega mb-9 text-[clamp(3.5rem,10vw,8.5rem)] md:mb-11">
               Hi, I&apos;m
               <br />
-              <span className="relative inline-block bg-[#cfff00] px-3 text-black -rotate-1">Arnav</span>
+              <span className="relative inline-block bg-[#cfff00] px-3 py-1 text-black -rotate-1 md:px-4">
+                Arnav
+              </span>
             </h2>
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <div className="about-bio max-w-[38rem]">
+            <div className="about-bio max-w-[40rem]">
               <p className="about-bio-lead">
                 I&apos;m a{" "}
                 <span className="about-bio-mark about-bio-mark-acid">
@@ -49,34 +57,34 @@ export function AboutSection() {
           </FadeIn>
         </div>
 
-        <FadeIn delay={0.3} direction="left" className="relative">
-          <div className="relative mx-auto max-w-md -rotate-2">
-            <Tape color="pink" className="-top-3 -left-5" rotate={-38} />
-            <Tape color="white" className="-top-3 -right-5" rotate={38} />
-            <div className="print-shadow border-[3px] border-ink bg-offwhite p-5 md:p-6">
-              <CockpitIllustration />
-              <p className="mt-5 border-t-[3px] border-ink pt-3 font-mono text-[11px] tracking-[0.14em] uppercase">
-                Fig. 06 — My desk, roughly · {siteConfig.location}
-              </p>
-            </div>
-
-            {/* Stamp */}
-            <div className="absolute -right-6 -bottom-10 flex h-32 w-32 rotate-12 items-center justify-center rounded-full border-[3px] border-hot bg-seashell/80 p-3 text-center text-hot md:h-36 md:w-36">
-              <span className="font-mono text-[11px] leading-tight font-medium tracking-[0.12em] uppercase">
-                Mostly
-                <br />
-                nocturnal
-                <br />
-                <span className="text-[9px] tracking-[0.2em]">
-                  {siteConfig.coordinates.lat}
-                </span>
-              </span>
-              <ScribbleCircle className="absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] text-hot" delay={0.7} />
-            </div>
-            <span className="font-marker-note absolute -bottom-10 left-4 -rotate-3 text-lg">
-              where the magic happens
+        <FadeIn
+          delay={0.3}
+          direction="left"
+          className="relative mx-auto w-full max-w-sm lg:mx-0 lg:max-w-none lg:justify-self-end"
+        >
+          <div className="relative">
+            <TapedPhoto
+              src={zinePhotos.portrait.src ? stickerAssetSrc(zinePhotos.portrait.src) : null}
+              unoptimized
+              alt={zinePhotos.portrait.alt}
+              rotate={-2}
+              aspect="aspect-[3/4]"
+              grayscale
+              halftone
+              tape={["pink", "white"]}
+              objectPosition={zinePhotos.portrait.objectPosition}
+              fallbackLabel="Portrait coming soon"
+              fallbackClassName="bg-pink text-black"
+              sizes="(max-width: 1024px) 80vw, 28vw"
+            />
+            <Burst className="absolute -top-8 -right-2 h-14 w-14 text-[#cfff00]" delay={0.5} />
+            <span className="font-marker-note absolute -bottom-11 left-3 -rotate-3 text-lg tracking-[0.03em] text-[#cfff00] md:text-xl">
+              hi, that&apos;s me
             </span>
-            <Arrow className="absolute -bottom-12 left-44 hidden h-12 w-12 rotate-[-25deg] text-ink md:block" delay={0.9} />
+            <Arrow
+              className="absolute -bottom-14 left-40 hidden h-12 w-12 rotate-[-25deg] text-[#cfff00] md:block"
+              delay={0.9}
+            />
           </div>
         </FadeIn>
       </div>

@@ -11,7 +11,12 @@ const TECH_LABELS: Record<keyof SystemDetail["technologies"], string> = {
   infra: "Infrastructure",
 };
 
-const CARD_BG = ["bg-acid", "bg-pink", "bg-offwhite", "bg-offwhite"];
+const CARD_BG = [
+  "bg-acid text-black",
+  "bg-pink text-black",
+  "bg-offwhite text-ink",
+  "bg-offwhite text-ink",
+];
 
 export function SystemTechStack({
   technologies,
@@ -29,9 +34,9 @@ export function SystemTechStack({
             <ul className="space-y-2.5">
               {technologies[key].map((tech) => (
                 <li key={tech}>
-                  <div className="group flex items-center gap-3 border-2 border-ink bg-offwhite px-3 py-2.5 transition-all hover:-translate-y-0.5 hover:bg-acid hover:shadow-[4px_4px_0_0_#0d0d0d]">
-                    <TechLogo name={tech} className="h-6 w-6" />
-                    <span className="font-mono text-xs tracking-wide">{tech}</span>
+                  <div className="group flex items-center gap-3 border-2 border-ink bg-offwhite px-3 py-2.5 text-ink transition-all hover:-translate-y-0.5 hover:bg-[#cfff00] hover:text-black hover:shadow-[4px_4px_0_0_#0d0d0d]">
+                    <TechLogo name={tech} className="h-6 w-6 shrink-0 text-current" />
+                    <span className="font-mono text-xs tracking-wide text-current">{tech}</span>
                   </div>
                 </li>
               ))}

@@ -69,7 +69,7 @@ export function NotFoundView({ variant = "global" }: NotFoundViewProps) {
       <div className="relative bg-void py-6 text-white">
         <TornEdge position="top" className="text-void" seed={29} />
         <p className="page-padding font-mono text-[11px] tracking-[0.14em] uppercase">
-          {isSystem ? "Try projects 001 to 011" : "Error 404 · page not found"}
+          {isSystem ? "Try projects 001 to 016" : "Error 404 · page not found"}
         </p>
       </div>
     </div>

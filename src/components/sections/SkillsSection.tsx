@@ -117,10 +117,14 @@ export function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="relative scroll-mt-0 bg-seashell text-ink">
-      <TornEdge position="top" className="text-seashell" seed={17} />
+    <section id="skills" className="relative scroll-mt-0 bg-transparent text-ink">
+      <TornEdge position="top" className="text-[#060706]" seed={17} />
+      <div
+        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(6,7,6,0.5)_0%,rgba(6,7,6,0.18)_30%,rgba(6,7,6,0.28)_100%)]"
+        aria-hidden
+      />
 
-      <div className="section-block">
+      <div className="section-block relative z-[1]">
         <FadeIn>
           <p className="tape-label mb-6 rotate-1 text-[#cfff00]">05 — What&apos;s in the bag</p>
         </FadeIn>
@@ -136,7 +140,7 @@ export function SkillsSection() {
         </FadeIn>
       </div>
 
-      <div className="border-y border-white/15 bg-void py-5 text-white">
+      <div className="relative z-[1] border-y border-white/15 bg-black/45 py-5 text-white backdrop-blur-[2px]">
         <LogoLoop
           duration={45}
           items={stackLogos.map((name) => (
@@ -151,7 +155,7 @@ export function SkillsSection() {
         />
       </div>
 
-      <div className="section-block pt-14 md:pt-20">
+      <div className="section-block relative z-[1] pt-14 md:pt-20">
         <p className="mb-8 font-marker-note text-xl md:text-2xl">
           poke a tool to see where I&apos;ve used it ↓
         </p>

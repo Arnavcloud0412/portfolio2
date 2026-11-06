@@ -153,62 +153,75 @@ html.lenis body {
   }
 
   /* About / bio body type */
+  .about-title {
+    letter-spacing: 0.02em;
+    word-spacing: 0.08em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
   .about-bio {
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
+    gap: 1.5rem;
   }
 
   .about-bio p {
-    font-size: 1.05rem;
-    line-height: 1.75;
-    letter-spacing: -0.011em;
-    color: var(--color-ink-muted);
+    font-family: var(--font-sans);
+    font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+    line-height: 1.78;
+    letter-spacing: 0.014em;
+    word-spacing: 0.05em;
+    color: rgb(255 255 255 / 0.68);
   }
 
   .about-bio-lead {
-    font-size: clamp(1.2rem, 2.2vw, 1.45rem) !important;
-    line-height: 1.55 !important;
-    letter-spacing: -0.02em !important;
-    color: var(--color-ink) !important;
+    font-size: clamp(1.15rem, 2vw, 1.4rem) !important;
+    line-height: 1.62 !important;
+    letter-spacing: 0.012em !important;
+    word-spacing: 0.055em !important;
+    color: rgb(243 243 239 / 0.92) !important;
     font-weight: 500;
   }
 
   .about-bio-closing {
-    margin-top: 0.15rem;
-    padding-top: 1.15rem;
+    margin-top: 0.2rem;
+    padding-top: 1.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
-    font-size: 1.02rem !important;
-    line-height: 1.7 !important;
-    color: var(--color-ink) !important;
+    font-size: clamp(1rem, 1.45vw, 1.12rem) !important;
+    line-height: 1.72 !important;
+    letter-spacing: 0.014em !important;
+    word-spacing: 0.05em !important;
+    color: rgb(243 243 239 / 0.88) !important;
     font-weight: 500;
   }
 
   .about-bio-mark {
     display: inline;
-    padding: 0.05em 0.22em;
+    padding: 0.06em 0.24em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
 
   .about-bio-mark-acid {
-    background: color-mix(in srgb, var(--color-acid) 35%, transparent);
-    color: var(--color-acid);
+    background: color-mix(in srgb, var(--color-acid) 32%, transparent);
+    color: #cfff00;
   }
 
   .about-bio-mark-pink {
-    background: color-mix(in srgb, var(--color-pink) 28%, transparent);
+    background: color-mix(in srgb, var(--color-pink) 26%, transparent);
     color: #ffc2e4;
   }
 
   @media (min-width: 768px) {
-    .about-bio p {
-      font-size: 1.125rem;
-      line-height: 1.8;
+    .about-bio {
+      gap: 1.65rem;
     }
 
-    .about-bio-closing {
-      font-size: 1.08rem !important;
+    .about-bio p {
+      font-size: 1.125rem;
+      line-height: 1.82;
+      word-spacing: 0.06em;
     }
   }
 
@@ -399,6 +412,192 @@ html.boot-lock body {
   .archive-contours__map--a,
   .archive-contours__map--b {
     animation: none;
+  }
+}
+
+/* Contact — closing field */
+.contact-field {
+  background: #050605;
+}
+
+.contact-field__grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 25%, black 10%, transparent 72%);
+}
+
+.contact-title {
+  letter-spacing: 0.015em;
+  word-spacing: 0.06em;
+  line-height: 0.86;
+}
+
+.contact-lede {
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+  line-height: 1.7;
+  letter-spacing: 0.015em;
+  word-spacing: 0.05em;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.contact-email {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.4vw, 2.65rem);
+  letter-spacing: 0.02em;
+  word-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #cfff00;
+  border-bottom: 3px solid #cfff00;
+  padding-bottom: 0.15em;
+}
+
+.contact-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.72);
+  transition: color 0.2s ease;
+}
+
+.contact-link:hover {
+  color: #cfff00;
+}
+
+.contact-mark {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(239, 236, 228, 0.28);
+}
+
+/* Quick maths — field + type */
+.metrics-field {
+  background: transparent;
+}
+
+.metrics-field__grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 70% 20%, black 12%, transparent 72%);
+}
+
+.metrics-value {
+  font-size: clamp(4.25rem, 11vw, 8.5rem);
+  letter-spacing: 0.01em;
+  word-spacing: 0.04em;
+  line-height: 0.88;
+}
+
+.metrics-label {
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  word-spacing: 0.06em;
+  line-height: 1.35;
+  color: rgb(243 243 239 / 0.92);
+}
+
+.metrics-note {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  word-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.42);
+}
+
+/* Timeline — field + type rhythm */
+.timeline-field {
+  background: transparent;
+}
+
+.timeline-field__grid {
+  display: none;
+}
+
+.timeline-title {
+  letter-spacing: 0.02em;
+  line-height: 0.88;
+  word-spacing: 0.08em;
+  text-wrap: balance;
+}
+
+.timeline-date {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.timeline-date__meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  word-spacing: 0.12em;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.48);
+  text-transform: uppercase;
+}
+
+.timeline-date__year {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+  color: #cfff00;
+}
+
+.timeline-date__rule {
+  display: block;
+  width: 1.25rem;
+  height: 1.5rem;
+  margin: 0.35rem 0 0.15rem;
+  border-left: 1.5px solid rgb(207 255 0 / 0.45);
+}
+
+.timeline-location {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  word-spacing: 0.08em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.timeline-role {
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  letter-spacing: 0.015em;
+  word-spacing: 0.06em;
+  line-height: 1.02;
+  color: #f3f3ef;
+}
+
+.timeline-highlights {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.35vw, 1.0625rem);
+  letter-spacing: 0.015em;
+  word-spacing: 0.045em;
+  line-height: 1.72;
+  color: rgb(255 255 255 / 0.68);
+}
+
+@media (min-width: 768px) {
+  .timeline-highlights {
+    font-size: 1.0625rem;
+    line-height: 1.78;
+    word-spacing: 0.055em;
   }
 }
 

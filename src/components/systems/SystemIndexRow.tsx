@@ -5,7 +5,12 @@ import { useState, type MouseEvent } from "react";
 import { SystemImageInline, SystemImagePreview, useSystemImage } from "@/components/ui/SystemImagePreview";
 import { getSystemPath, type SystemDetail } from "@/data/systems";
 
-const HOVER_BG = ["hover:bg-hot hover:text-white", "hover:bg-cobalt hover:text-white", "hover:bg-acid", "hover:bg-pink"];
+const HOVER_BG = [
+  "hover:bg-hot hover:text-white",
+  "hover:bg-cobalt hover:text-white",
+  "hover:bg-[#cfff00] hover:text-black",
+  "hover:bg-pink hover:text-black",
+];
 
 type SystemIndexRowProps = {
   system: SystemDetail;
@@ -61,7 +66,10 @@ export function SystemIndexRow({ system, index = 0, showPreview = true }: System
 
         <div className="flex flex-wrap items-center gap-2 md:col-span-4">
           {system.tags.map((tag) => (
-            <span key={tag} className="tape-label text-ink">
+            <span
+              key={tag}
+              className="inline-block border border-current/30 bg-black/10 px-2 py-0.5 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors group-hover:border-current/40"
+            >
               {tag}
             </span>
           ))}

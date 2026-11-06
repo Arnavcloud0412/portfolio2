@@ -6,6 +6,7 @@ import { QuickInfoSection } from "@/components/sections/QuickInfoSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { TimelineSection } from "@/components/sections/TimelineSection";
 import { WorkSection } from "@/components/sections/WorkSection";
+import { PostWorkParticles } from "@/components/effects/PostWorkParticles";
 
 export default function HomePage() {
   return (
@@ -23,11 +24,17 @@ export default function HomePage() {
         {/* Card 2 — Work (and the rest) rises over Quick Info */}
         <div className="rise-sheet relative z-30 -mt-[100svh]">
           <WorkSection />
-          <PortfolioMetricsSection />
-          <TimelineSection />
-          <SkillsSection />
-          <AboutSection />
-          <ContactSection />
+
+          <div className="relative bg-[#060706]">
+            <PostWorkParticles />
+            <div className="relative z-[1]">
+              <PortfolioMetricsSection />
+              <TimelineSection />
+              <SkillsSection />
+              <AboutSection />
+              <ContactSection />
+            </div>
+          </div>
         </div>
       </div>
     </>

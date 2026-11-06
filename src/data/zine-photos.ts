@@ -15,7 +15,7 @@ export const zinePhotos = {
     alt: "Aerial beach photograph",
     objectPosition: "center 70%",
   },
-  /** Pre-composited sticker (white edge baked in) — contact section. */
+  /** Pre-composited sticker (white edge baked in) — about section. */
   portrait: {
     src: "/arnav_sticker_transparent.png" as string | null,
     alt: "Arnav Deka, portrait sticker",

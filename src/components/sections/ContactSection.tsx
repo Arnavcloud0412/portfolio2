@@ -2,121 +2,115 @@
 
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { Burst, Star } from "@/components/zine/Doodles";
+import { Squiggle } from "@/components/zine/Doodles";
 import { ClickSpark } from "@/components/zine/ClickSpark";
 import { Shuffle } from "@/components/zine/Shuffle";
-import { TapedPhoto } from "@/components/zine/TapedPhoto";
 import { TornEdge } from "@/components/zine/TornEdge";
 import { siteConfig } from "@/data/site";
-import { zinePhotos } from "@/data/zine-photos";
-import { stickerAssetSrc } from "@/lib/sticker-asset";
-
-const SOCIAL_STYLES = ["bg-acid text-black", "bg-pink text-black", "bg-hot text-white"];
-const SOCIAL_ROTATIONS = [-3, 2, -2];
 
 export function ContactSection() {
   return (
-    <section
-      id="contact"
-      className="relative scroll-mt-0 overflow-hidden bg-void text-white"
-    >
-      <TornEdge position="top" className="text-void" seed={23} />
+    <section id="contact" className="contact-field relative scroll-mt-0 overflow-x-clip text-white">
+      <TornEdge position="top" className="text-[#050605]" seed={23} />
 
-      <div className="page-padding relative flex min-h-screen flex-col py-24 md:py-28">
-        <FadeIn>
-          <p className="mb-10 inline-block rotate-1 border-2 border-white/25 px-3 py-1 font-mono text-xs tracking-[0.14em] uppercase">
-            07 — Last page, I promise
-          </p>
-        </FadeIn>
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+        <div className="absolute inset-0 bg-[#050605]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_15%_20%,rgba(207,255,0,0.1),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_90%_85%,rgba(255,77,53,0.08),transparent_50%)]" />
+        <div className="contact-field__grid absolute inset-0 opacity-[0.22]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,5,0.35)_0%,transparent_25%,rgba(5,6,5,0.55)_100%)]" />
+      </div>
 
-        <div className="grid flex-1 items-center gap-16 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20">
-          <div className="relative">
-            <h2 className="zine-mega text-[clamp(5.5rem,17vw,16rem)] text-white">
-              <Shuffle text="SAY" />
-              <br />
-              <Shuffle text="HELLO" />
-            </h2>
-            <Star className="absolute top-0 right-0 h-14 w-14 rotate-12 text-acid md:h-24 md:w-24 lg:right-10" delay={0.4} />
+      <div className="page-padding relative z-[1] flex min-h-[100svh] flex-col justify-between gap-16 py-20 md:py-28">
+        <div>
+          <FadeIn>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-6">
+              <p className="inline-block -rotate-1 border border-[#cfff00]/35 bg-[#cfff00]/10 px-3 py-1.5 font-mono text-[11px] tracking-[0.18em] text-[#cfff00] uppercase">
+                07 — Last page
+              </p>
+              <p className="font-mono text-[11px] tracking-[0.16em] text-white/45 uppercase">
+                {siteConfig.location} · {siteConfig.timezone}
+              </p>
+            </div>
+          </FadeIn>
 
-            <FadeIn delay={0.2}>
-              <Link
-                href={`mailto:${siteConfig.email}`}
-                className="mt-10 block w-fit max-w-full break-all border-b-4 border-acid pb-1 font-display text-3xl tracking-wide text-acid uppercase transition-colors hover:border-hot hover:text-hot md:text-5xl"
-              >
-                {siteConfig.email}
-              </Link>
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <FadeIn delay={0.05} className="lg:col-span-8">
+              <h2 className="contact-title zine-mega text-[clamp(4.5rem,14vw,12rem)]">
+                <span className="block text-white/35">
+                  <Shuffle text="SAY" />
+                </span>
+                <span className="mt-1 block text-[#cfff00] md:mt-2">
+                  <Shuffle text="HELLO" />
+                </span>
+              </h2>
+              <Squiggle className="mt-5 block h-3 w-40 text-hot md:h-4 md:w-56" delay={0.45} />
             </FadeIn>
 
-            <FadeIn delay={0.3} className="mt-10 flex flex-wrap items-center gap-4">
-              {siteConfig.social.map((link, i) => (
-                <ClickSpark key={link.label} color="#0d0d0d">
-                  <Link
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ rotate: `${SOCIAL_ROTATIONS[i % SOCIAL_ROTATIONS.length]}deg` }}
-                    className={`wiggle-hover inline-block rounded-full border-[3px] border-white/25 px-6 py-3 font-mono text-sm font-medium tracking-[0.12em] uppercase transition-transform hover:scale-105 ${
-                      SOCIAL_STYLES[i % SOCIAL_STYLES.length]
-                    }`}
-                  >
-                    {link.label} ↗
-                  </Link>
-                </ClickSpark>
-              ))}
-
-              <ClickSpark color="#0d0d0d">
-                <a
-                  href={siteConfig.resume.href}
-                  download={siteConfig.resume.filename}
-                  className="inline-flex items-center gap-2 rounded-full border-[3px] border-white/25 bg-white/10 px-6 py-3 font-mono text-sm font-medium tracking-[0.12em] text-white uppercase transition-colors hover:border-acid hover:bg-acid hover:text-black"
-                >
-                  Resume <span aria-hidden>↓</span>
-                </a>
-              </ClickSpark>
-            </FadeIn>
-
-            <FadeIn delay={0.4} className="mt-10 font-mono text-xs tracking-[0.14em] uppercase">
-              <span className="text-white/60">Find me in —</span> {siteConfig.location} ·{" "}
-              {siteConfig.timezone}
+            <FadeIn delay={0.15} className="lg:col-span-4 lg:pb-3">
+              <p className="contact-lede max-w-sm">
+                Open to select engineering work, research collabs, and quiet systems that need to
+                survive real people.
+              </p>
             </FadeIn>
           </div>
 
-          <FadeIn delay={0.35} direction="left" className="relative mx-auto w-full max-w-xs lg:max-w-none">
-            <TapedPhoto
-              src={zinePhotos.portrait.src ? stickerAssetSrc(zinePhotos.portrait.src) : null}
-              unoptimized
-              alt={zinePhotos.portrait.alt}
-              rotate={4}
-              aspect="aspect-[3/4]"
-              grayscale
-              halftone
-              tape={["pink", "pink"]}
-              objectPosition={zinePhotos.portrait.objectPosition}
-              fallbackLabel="Portrait coming soon"
-              fallbackClassName="bg-pink text-black"
-              sizes="(max-width: 1024px) 80vw, 28vw"
-            />
-            <span className="font-marker-note absolute -bottom-9 left-3 -rotate-3 text-lg text-acid">
-              hi, that&apos;s me
-            </span>
-            <Burst className="absolute -top-8 -right-2 h-14 w-14 text-acid" delay={0.5} />
+          <FadeIn delay={0.25}>
+            <div className="mt-12 flex flex-col gap-8 border-t border-white/15 pt-10 md:mt-16 md:flex-row md:items-end md:justify-between md:gap-12">
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">
+                  Direct line
+                </p>
+                <Link
+                  href={`mailto:${siteConfig.email}`}
+                  className="contact-email mt-3 inline-block max-w-full break-all transition-colors hover:text-white"
+                >
+                  {siteConfig.email}
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                {siteConfig.social.map((link) => (
+                  <ClickSpark key={link.label} color="#cfff00">
+                    <Link
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-link"
+                    >
+                      {link.label} <span aria-hidden>↗</span>
+                    </Link>
+                  </ClickSpark>
+                ))}
+                <ClickSpark color="#0d0d0d">
+                  <a
+                    href={siteConfig.resume.href}
+                    download={siteConfig.resume.filename}
+                    className="inline-flex items-center gap-2 border-[2px] border-[#cfff00] bg-[#cfff00] px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] text-black uppercase transition-colors hover:border-white hover:bg-white"
+                  >
+                    Resume <span aria-hidden>↓</span>
+                  </a>
+                </ClickSpark>
+              </div>
+            </div>
           </FadeIn>
         </div>
 
-        {/* Footer */}
-        <div className="relative mt-24 overflow-hidden">
-          <p
-            aria-hidden
-            className="zine-mega select-none text-center text-[clamp(7rem,30vw,28rem)] leading-[0.75] text-transparent [-webkit-text-stroke:2px_rgba(239,236,228,0.35)]"
-          >
-            DEKA
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-white/25 pt-6 font-mono text-xs tracking-[0.12em] uppercase">
-            <span>© 2026 {siteConfig.name} — Made by hand, mostly at night</span>
-            <span className="hidden md:inline">Fuelled by 16 cups of coffee</span>
-            <span>Zine edition</span>
-          </div>
-        </div>
+        <FadeIn delay={0.35}>
+          <footer className="relative overflow-hidden border-t border-white/15 pt-8">
+            <p
+              aria-hidden
+              className="contact-mark pointer-events-none select-none text-[clamp(5.5rem,22vw,18rem)] leading-[0.78]"
+            >
+              DEKA
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.16em] text-white/40 uppercase md:text-[11px]">
+              <span>© 2026 {siteConfig.name}</span>
+              <span className="hidden sm:inline">Made by hand, mostly at night</span>
+              <span>Zine edition</span>
+            </div>
+          </footer>
+        </FadeIn>
       </div>
     </section>
   );

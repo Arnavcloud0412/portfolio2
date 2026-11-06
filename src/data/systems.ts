@@ -9,7 +9,10 @@ export type DiagramType =
   | "editorial"
   | "logistics"
   | "vision"
-  | "document";
+  | "document"
+  | "finance"
+  | "fashion"
+  | "event";
 
 export type SystemDetail = {
   id: string;
@@ -29,6 +32,10 @@ export type SystemDetail = {
   scope: string;
 };
 
+/**
+ * Ordered by impact — institutional / production systems first,
+ * then deep product platforms, then client & event surfaces.
+ */
 export const allSystems: SystemDetail[] = [
   {
     id: "001",
@@ -53,6 +60,72 @@ export const allSystems: SystemDetail[] = [
     scope: "Pillai Group of Institutions",
   },
   {
+    id: "013",
+    title: "Valora",
+    tags: ["FINANCE", "MODELING TERMINAL"],
+    year: "2026",
+    description:
+      "A financial modeling platform that transforms raw financial statements into integrated three-statement models, driver-based forecasts, financial ratios, WACC calculations, and interactive DCF valuations.",
+    summary: [
+      "Valora is a browser-based modeling terminal — select a company, ingest raw financials, and generate linked income statement, balance sheet, and cash-flow models with driver-based forecasts.",
+      "Ratios, WACC, and DCF flows stay interactive so assumptions can be flexed live without leaving the workspace. Recalculation is tuned for near-instant feedback on scenario changes.",
+      "Built for defensible investment analysis rather than opaque black-box forecasts — every linked statement and valuation step remains inspectable.",
+    ],
+    technologies: {
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts"],
+      backend: ["Next.js APIs", "Yahoo Finance API"],
+      data: ["PostgreSQL"],
+      infra: ["Vercel", "Neon"],
+    },
+    diagram: "finance",
+    status: "Active · Modeling terminal",
+    scope: "Equity research & valuation workflows",
+  },
+  {
+    id: "014",
+    title: "MockStock",
+    tags: ["FINTECH", "VIRTUAL TRADING"],
+    year: "2026",
+    description:
+      "A virtual stock market platform where students experience real-world trading using live market data, manage simulated portfolios, execute virtual trades, and compete through performance-based leaderboards.",
+    summary: [
+      "MockStock brings NSE/BSE-style trading into a risk-free campus environment — live market data, simulated capital, and portfolio tracking without real money at stake.",
+      "Students execute virtual orders, watch performance charts, and climb competition leaderboards. Rankings and portfolio value update as fills land against live quotes.",
+      "Designed for colleges running trading challenges: zero real capital, real market mechanics, and clear competitive loops.",
+    ],
+    technologies: {
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts"],
+      backend: ["Next.js APIs", "Upstox API"],
+      data: ["PostgreSQL"],
+      infra: ["Vercel"],
+    },
+    diagram: "finance",
+    status: "Active · Campus trading",
+    scope: "College & university competitions",
+  },
+  {
+    id: "015",
+    title: "AssetX",
+    tags: ["FINTECH", "MULTI-ASSET"],
+    year: "2026",
+    description:
+      "A unified multi-asset trading platform bringing equities, cryptocurrencies, commodities, and forex into one virtual trading environment, featuring market tracking, portfolio analytics, and simulated trading.",
+    summary: [
+      "AssetX collapses equities, crypto, commodities, FX, and funds into a single virtual terminal — one portfolio view across asset classes with shared analytics.",
+      "Watchlists, allocation views, and live tickers keep cross-market context visible while simulated trades stay risk-free.",
+      "Built as a professional-feeling multi-asset sandbox for learning markets without fragmented single-asset tools.",
+    ],
+    technologies: {
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts"],
+      backend: ["Next.js APIs", "Market Data APIs"],
+      data: ["PostgreSQL"],
+      infra: ["Vercel"],
+    },
+    diagram: "finance",
+    status: "Active · Multi-asset sandbox",
+    scope: "Cross-market virtual trading",
+  },
+  {
     id: "002",
     title: "PCE Internship Portal",
     tags: ["ACADEMIC", "OPERATIONS SYSTEM"],
@@ -73,50 +146,6 @@ export const allSystems: SystemDetail[] = [
     diagram: "academic",
     status: "Production · Multi-department",
     scope: "PCE academic departments",
-  },
-  {
-    id: "003",
-    title: "PCE Students' Council Portal",
-    tags: ["GOVERNANCE", "DIGITAL ARCHIVE"],
-    year: "2025",
-    description:
-      "An administrative platform for council operations, attendance tracking, report management, and archival of institutional records. Designed to preserve organizational knowledge and streamline governance workflows.",
-    summary: [
-      "The Students' Council Portal documents how the council operates — meetings, attendance, reports, and decisions — in a searchable archive that outlasts individual tenures.",
-      "Attendance modules track participation across events and sessions; report management centralizes submissions from committees; archival structures preserve records in a consistent format for future councils.",
-      "Governance workflows were modeled explicitly: who submits, who approves, what gets stored, and how it is retrieved years later.",
-    ],
-    technologies: {
-      frontend: ["Next.js", "React", "TypeScript"],
-      backend: ["Node.js", "REST APIs"],
-      data: ["PostgreSQL", "File storage"],
-      infra: ["VPS hosting", "Automated backups"],
-    },
-    diagram: "governance",
-    status: "Production · Council operations",
-    scope: "PCE Students' Council",
-  },
-  {
-    id: "004",
-    title: "Trupti Tours",
-    tags: ["TRAVEL", "DIGITAL EXPERIENCE"],
-    year: "2025",
-    description:
-      "A production-ready travel platform with integrated content management, dynamic package listings, destination management, SEO optimization, and customer-facing booking experiences.",
-    summary: [
-      "Trupti Tours is a client-facing travel platform combining a content-managed marketing site with dynamic package and destination listings — built for operators who need to update offerings without developer intervention.",
-      "SEO structure, metadata, and page hierarchy were treated as first-class requirements: each destination and package is indexable, linkable, and maintainable through the CMS layer.",
-      "The booking experience prioritizes clarity over conversion tricks — package details, itineraries, and inquiry flows are designed for trust on mobile and desktop.",
-    ],
-    technologies: {
-      frontend: ["Next.js", "React", "Tailwind CSS"],
-      backend: ["Headless CMS", "Node.js APIs"],
-      data: ["PostgreSQL", "Media CDN"],
-      infra: ["Vercel", "Analytics", "SEO tooling"],
-    },
-    diagram: "travel",
-    status: "Production · Client deployment",
-    scope: "Trupti Tours travel operations",
   },
   {
     id: "005",
@@ -141,6 +170,92 @@ export const allSystems: SystemDetail[] = [
     scope: "Forest Rights Act workflows",
   },
   {
+    id: "003",
+    title: "PCE Students' Council Portal",
+    tags: ["GOVERNANCE", "DIGITAL ARCHIVE"],
+    year: "2025",
+    description:
+      "An administrative platform for council operations, attendance tracking, report management, and archival of institutional records. Designed to preserve organizational knowledge and streamline governance workflows.",
+    summary: [
+      "The Students' Council Portal documents how the council operates — meetings, attendance, reports, and decisions — in a searchable archive that outlasts individual tenures.",
+      "Attendance modules track participation across events and sessions; report management centralizes submissions from committees; archival structures preserve records in a consistent format for future councils.",
+      "Governance workflows were modeled explicitly: who submits, who approves, what gets stored, and how it is retrieved years later.",
+    ],
+    technologies: {
+      frontend: ["Next.js", "React", "TypeScript"],
+      backend: ["Node.js", "REST APIs"],
+      data: ["PostgreSQL", "File storage"],
+      infra: ["VPS hosting", "Automated backups"],
+    },
+    diagram: "governance",
+    status: "Production · Council operations",
+    scope: "PCE Students' Council",
+  },
+  {
+    id: "008",
+    title: "Soch Alegria",
+    tags: ["CULTURAL", "EVENT OPERATIONS"],
+    year: "2025",
+    description:
+      "A digital event operations platform for one of Alegria's flagship cultural events — centralized registrations, attendance, receipt validation, and real-time analytics.",
+    summary: [
+      "Soch Alegria is a digital event operations platform designed to streamline registrations, attendance management, receipt validation, and real-time analytics for one of Alegria's flagship cultural events. The system replaces fragmented manual workflows with a centralized operational hub, enabling organizers to manage participants, monitor event activity, and maintain data integrity throughout the event lifecycle.",
+    ],
+    technologies: {
+      frontend: ["Next.js", "React", "TypeScript"],
+      backend: ["Node.js", "REST APIs"],
+      data: ["PostgreSQL", "Redis"],
+      infra: ["Vercel", "CI/CD"],
+    },
+    diagram: "editorial",
+    status: "Production · Flagship cultural event",
+    scope: "Soch Alegria - event operations",
+  },
+  {
+    id: "012",
+    title: "Chhaafa Fashion Studio",
+    tags: ["FASHION", "EDITORIAL WEB"],
+    year: "2026",
+    description:
+      "A premium fashion boutique website showcasing designer sarees, ethnic jewellery, and curated collections through an elegant, editorial-inspired digital experience.",
+    summary: [
+      "Chhaafa presents designer sarees, ethnic jewellery, and purses as a limited-run boutique — editorial photography, quiet typography, and collection storytelling over hard-sell e-commerce noise.",
+      "The site is built for bridal, festive, and everyday elegance narratives, with a calm explore path into the collection.",
+      "Frontend craft focused on atmosphere: full-bleed imagery, restrained motion, and a palette that matches the brand's physical presence.",
+    ],
+    technologies: {
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      backend: [],
+      data: [],
+      infra: ["Vercel"],
+    },
+    diagram: "fashion",
+    status: "Production · Boutique site",
+    scope: "Chhaafa Fashion Studio",
+  },
+  {
+    id: "004",
+    title: "Trupti Tours",
+    tags: ["TRAVEL", "DIGITAL EXPERIENCE"],
+    year: "2025",
+    description:
+      "A production-ready travel platform with integrated content management, dynamic package listings, destination management, SEO optimization, and customer-facing booking experiences.",
+    summary: [
+      "Trupti Tours is a client-facing travel platform combining a content-managed marketing site with dynamic package and destination listings — built for operators who need to update offerings without developer intervention.",
+      "SEO structure, metadata, and page hierarchy were treated as first-class requirements: each destination and package is indexable, linkable, and maintainable through the CMS layer.",
+      "The booking experience prioritizes clarity over conversion tricks — package details, itineraries, and inquiry flows are designed for trust on mobile and desktop.",
+    ],
+    technologies: {
+      frontend: ["Next.js", "React", "Tailwind CSS"],
+      backend: ["Headless CMS", "Node.js APIs"],
+      data: ["PostgreSQL", "Media CDN"],
+      infra: ["Vercel", "Analytics", "SEO tooling"],
+    },
+    diagram: "travel",
+    status: "Production · Client deployment",
+    scope: "Trupti Tours travel operations",
+  },
+  {
     id: "006",
     title: "GDG OpsHub",
     tags: ["COMMUNITY", "OPERATIONS PLATFORM"],
@@ -160,6 +275,27 @@ export const allSystems: SystemDetail[] = [
     diagram: "community",
     status: "Active · Community ops",
     scope: "GDG chapter operations",
+  },
+  {
+    id: "010",
+    title: "FlowVision",
+    tags: ["INDUSTRIAL", "COMPUTER VISION"],
+    year: "2025",
+    description:
+      "An AI-powered engineering document analysis system for P&ID diagrams. Built using TensorFlow, OpenCV, and Streamlit to detect pipelines, instrumentation, control systems, and engineering relationships automatically.",
+    summary: [
+      "FlowVision parses P&ID engineering drawings — detecting pipelines, instrumentation symbols, and control relationships using computer vision models trained on annotated diagram datasets.",
+      "OpenCV handles preprocessing; TensorFlow models classify symbols and connections; Streamlit provides an inspection UI for engineers validating detections against source documents.",
+    ],
+    technologies: {
+      frontend: ["Streamlit"],
+      backend: ["Python", "TensorFlow"],
+      data: ["OpenCV", "Custom annotation sets"],
+      infra: ["Local GPU", "Model checkpoints"],
+    },
+    diagram: "vision",
+    status: "Prototype · Industrial CV",
+    scope: "P&ID document analysis",
   },
   {
     id: "007",
@@ -183,26 +319,6 @@ export const allSystems: SystemDetail[] = [
     scope: "Healthcare decision support",
   },
   {
-    id: "008",
-    title: "Soch Alegria",
-    tags: ["CULTURAL", "EVENT OPERATIONS"],
-    year: "2025",
-    description:
-      "A digital event operations platform for one of Alegria's flagship cultural events — centralized registrations, attendance, receipt validation, and real-time analytics.",
-    summary: [
-      "Soch Alegria is a digital event operations platform designed to streamline registrations, attendance management, receipt validation, and real-time analytics for one of Alegria's flagship cultural events. The system replaces fragmented manual workflows with a centralized operational hub, enabling organizers to manage participants, monitor event activity, and maintain data integrity throughout the event lifecycle.",
-    ],
-    technologies: {
-      frontend: ["Next.js", "React", "TypeScript"],
-      backend: ["Node.js", "REST APIs"],
-      data: ["PostgreSQL", "Redis"],
-      infra: ["Vercel", "CI/CD"],
-    },
-    diagram: "editorial",
-    status: "Production · Flagship cultural event",
-    scope: "Soch Alegria - event operations",
-  },
-  {
     id: "009",
     title: "SwiftShip",
     tags: ["LOGISTICS", "MANAGEMENT PLATFORM"],
@@ -224,25 +340,25 @@ export const allSystems: SystemDetail[] = [
     scope: "Logistics operations",
   },
   {
-    id: "010",
-    title: "FlowVision",
-    tags: ["INDUSTRIAL", "COMPUTER VISION"],
-    year: "2025",
+    id: "016",
+    title: "Tropiverse '26",
+    tags: ["EVENT", "CAMPUS EXPERIENCE"],
+    year: "2026",
     description:
-      "An AI-powered engineering document analysis system for P&ID diagrams. Built using TensorFlow, OpenCV, and Streamlit to detect pipelines, instrumentation, control systems, and engineering relationships automatically.",
+      "An immersive event landing page for Pillai University's Freshers' Day, featuring tropical-inspired visuals, interactive event information, and a streamlined RSVP experience.",
     summary: [
-      "FlowVision parses P&ID engineering drawings — detecting pipelines, instrumentation symbols, and control relationships using computer vision models trained on annotated diagram datasets.",
-      "OpenCV handles preprocessing; TensorFlow models classify symbols and connections; Streamlit provides an inspection UI for engineers validating detections against source documents.",
+      "Tropiverse '26 frames Freshers' Day as a first-chapter moment — tropical illustration, clear date/venue details, and a direct RSVP path for incoming students.",
+      "Built with Student Life at Pillai University to feel welcoming without burying the logistics students actually need.",
     ],
     technologies: {
-      frontend: ["Streamlit"],
-      backend: ["Python", "TensorFlow"],
-      data: ["OpenCV", "Custom annotation sets"],
-      infra: ["Local GPU", "Model checkpoints"],
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      backend: [],
+      data: [],
+      infra: ["Vercel"],
     },
-    diagram: "vision",
-    status: "Prototype · Industrial CV",
-    scope: "P&ID document analysis",
+    diagram: "event",
+    status: "Production · Campus event",
+    scope: "Pillai University · Student Life",
   },
   {
     id: "011",
@@ -268,11 +384,11 @@ export const allSystems: SystemDetail[] = [
 ];
 
 export const flagshipSystems = allSystems.filter((s) =>
-  ["001", "002", "003", "004", "005"].includes(s.id)
+  ["001", "013", "014", "015", "002"].includes(s.id)
 );
 
-export const archiveSystems = allSystems.filter((s) =>
-  ["006", "007", "008", "009", "010", "011"].includes(s.id)
+export const archiveSystems = allSystems.filter(
+  (s) => !["001", "013", "014", "015", "002"].includes(s.id)
 );
 
 export function getSystemById(id: string): SystemDetail | undefined {

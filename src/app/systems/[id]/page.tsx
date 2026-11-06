@@ -15,10 +15,38 @@ import {
 import { getCanonicalUrl } from "@/lib/site-url";
 
 const PAGE_THEMES = [
-  { bg: "bg-hot", text: "text-white", tape: "pink" as const, edge: "text-hot" },
-  { bg: "bg-cobalt", text: "text-white", tape: "white" as const, edge: "text-cobalt" },
-  { bg: "bg-acid", text: "text-black", tape: "pink" as const, edge: "text-acid" },
-  { bg: "bg-pink", text: "text-black", tape: "white" as const, edge: "text-pink" },
+  {
+    bg: "bg-hot",
+    text: "text-white",
+    chip: "border-white/40 bg-black/20 text-white",
+    backHover: "hover:bg-black hover:text-[#cfff00] hover:border-[#cfff00]",
+    tape: "pink" as const,
+    edge: "text-hot",
+  },
+  {
+    bg: "bg-cobalt",
+    text: "text-white",
+    chip: "border-white/40 bg-black/20 text-white",
+    backHover: "hover:bg-black hover:text-[#cfff00] hover:border-[#cfff00]",
+    tape: "white" as const,
+    edge: "text-cobalt",
+  },
+  {
+    bg: "bg-acid",
+    text: "text-black",
+    chip: "border-black/30 bg-black/10 text-black",
+    backHover: "hover:bg-black hover:text-[#cfff00] hover:border-black",
+    tape: "pink" as const,
+    edge: "text-acid",
+  },
+  {
+    bg: "bg-pink",
+    text: "text-black",
+    chip: "border-black/30 bg-black/10 text-black",
+    backHover: "hover:bg-black hover:text-[#cfff00] hover:border-black",
+    tape: "white" as const,
+    edge: "text-pink",
+  },
 ];
 
 type PageProps = {
@@ -73,7 +101,7 @@ export default async function SystemPage({ params }: PageProps) {
           <FadeIn>
             <Link
               href="/#work"
-              className="group inline-flex items-center gap-2 rounded-full border-[3px] border-current px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors hover:bg-void hover:text-acid hover:border-ink"
+              className={`group inline-flex items-center gap-2 border-[3px] border-current px-4 py-2 font-mono text-xs tracking-[0.14em] uppercase transition-colors ${theme.backHover}`}
             >
               <span className="transition-transform group-hover:-translate-x-1">←</span>
               All projects
@@ -83,7 +111,11 @@ export default async function SystemPage({ params }: PageProps) {
           <div className="mt-12 grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             <div>
               <FadeIn delay={0.05}>
-                <p className="tape-label mb-5 -rotate-1">Project {system.id}</p>
+                <p
+                  className={`mb-5 inline-block -rotate-1 border px-2 py-0.5 font-mono text-[11px] tracking-[0.1em] uppercase ${theme.chip}`}
+                >
+                  Project {system.id}
+                </p>
               </FadeIn>
 
               <FadeIn delay={0.1}>
@@ -94,7 +126,10 @@ export default async function SystemPage({ params }: PageProps) {
 
               <FadeIn delay={0.2} className="mt-6 flex flex-wrap gap-2">
                 {[...system.tags, system.year].map((tag) => (
-                  <span key={tag} className="tape-label">
+                  <span
+                    key={tag}
+                    className={`inline-block border px-2 py-0.5 font-mono text-[11px] tracking-[0.1em] uppercase ${theme.chip}`}
+                  >
                     {tag}
                   </span>
                 ))}
@@ -173,9 +208,11 @@ export default async function SystemPage({ params }: PageProps) {
             {prev ? (
               <Link
                 href={getSystemPath(prev.id)}
-                className="group print-shadow-sm border-[3px] border-ink bg-offwhite p-6 transition-colors hover:bg-acid"
+                className="group print-shadow-sm border-[3px] border-ink bg-offwhite p-6 text-ink transition-colors hover:bg-[#cfff00] hover:text-black"
               >
-                <span className="font-mono text-xs tracking-[0.14em] uppercase">← {prev.id}</span>
+                <span className="font-mono text-xs tracking-[0.14em] uppercase group-hover:text-black/70">
+                  ← {prev.id}
+                </span>
                 <span className="zine-display mt-2 block text-3xl md:text-4xl">{prev.title}</span>
               </Link>
             ) : (
@@ -184,9 +221,11 @@ export default async function SystemPage({ params }: PageProps) {
             {next ? (
               <Link
                 href={getSystemPath(next.id)}
-                className="group print-shadow-sm border-[3px] border-ink bg-offwhite p-6 text-right transition-colors hover:bg-pink"
+                className="group print-shadow-sm border-[3px] border-ink bg-offwhite p-6 text-right text-ink transition-colors hover:bg-pink hover:text-black"
               >
-                <span className="font-mono text-xs tracking-[0.14em] uppercase">{next.id} →</span>
+                <span className="font-mono text-xs tracking-[0.14em] uppercase group-hover:text-black/70">
+                  {next.id} →
+                </span>
                 <span className="zine-display mt-2 block text-3xl md:text-4xl">{next.title}</span>
               </Link>
             ) : (
