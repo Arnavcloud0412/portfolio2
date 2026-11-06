@@ -12,6 +12,7 @@ import {
 import Topography from "@/components/effects/Topography";
 import { systemImageSrc } from "@/components/ui/SystemImagePreview";
 import { getSystemPath, type SystemDetail } from "@/data/systems";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 
 type Props = {
   systems: SystemDetail[];
@@ -28,6 +29,9 @@ function stackPreview(system: SystemDetail) {
 export function WorkGallery({ systems }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const mobile = useIsMobile();
+  // Native swipe on phones — skip sticky scroll-jack for battery / scroll feel
+  const swipeGallery = !!reduce || mobile;
   // Match Archive card widths: ~22rem mobile / 26rem desktop
   const [metrics, setMetrics] = useState({ width: 416, gap: 24 });
 
@@ -53,9 +57,9 @@ export function WorkGallery({ systems }: Props) {
   const totalDistance = Math.max(0, (systems.length - 1) * (metrics.width + metrics.gap));
   const x = useTransform(scrollYProgress, [0, 1], [0, -totalDistance]);
 
-  if (reduce) {
+  if (swipeGallery) {
     return (
-      <div className="work-gallery-field relative overflow-hidden bg-black">
+      <div ref={containerRef} className="work-gallery-field relative overflow-hidden bg-black">
         <GalleryFieldBg />
         <div
           className="relative z-[1] flex gap-5 overflow-x-auto px-5 py-10 md:gap-6 md:px-10"
@@ -108,37 +112,51 @@ export function WorkGallery({ systems }: Props) {
 }
 
 function GalleryFieldBg() {
+  const mobile = useIsMobile();
+
   return (
     <div className="pointer-events-none absolute inset-0 z-0 bg-[#03050a]" aria-hidden>
-      {/* React Bits Topography — demo look, cursor off */}
-      <Topography
-        color="#cfff00"
-        lineCount={14}
-        lineWidth={1.15}
-        majorLines
-        elevation={0.95}
-        foreground={0.22}
-        scale={1.05}
-        detail={0.2}
-        tilt={32}
-        speed={0.16}
-        direction="forward"
-        morph={0.12}
-        glow={0}
-        depthOfField={0.15}
-        fog={0.4}
-        brightness={0.95}
-        opacity={1}
-        mouseInteraction={false}
-        clickEffect="none"
-        parallax={0}
-        trail={0}
-        markers="none"
-        glitch={0}
-        intro={false}
-        dpr={1}
-        className="absolute inset-0 h-full w-full"
-      />
+      {mobile ? (
+        <div className="absolute inset-0 overflow-hidden opacity-55">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/organic-topographic-contours.svg"
+            alt=""
+            className="h-full w-full scale-125 object-cover"
+            draggable={false}
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,transparent_20%,rgba(3,5,10,0.75)_100%)]" />
+        </div>
+      ) : (
+        <Topography
+          color="#cfff00"
+          lineCount={14}
+          lineWidth={1.15}
+          majorLines
+          elevation={0.95}
+          foreground={0.22}
+          scale={1.05}
+          detail={0.2}
+          tilt={32}
+          speed={0.16}
+          direction="forward"
+          morph={0.12}
+          glow={0}
+          depthOfField={0.15}
+          fog={0.4}
+          brightness={0.95}
+          opacity={1}
+          mouseInteraction={false}
+          clickEffect="none"
+          parallax={0}
+          trail={0}
+          markers="none"
+          glitch={0}
+          intro={false}
+          dpr={1}
+          className="absolute inset-0 h-full w-full"
+        />
+      )}
     </div>
   );
 }

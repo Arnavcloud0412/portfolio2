@@ -62,20 +62,27 @@ type Props = {
   drawProgress: MotionValue<number>;
   /** Finished postcard width in px — signature renders wider than this. */
   postcardWidthPx: number;
+  /** Skip stroke-write — show solid name (mobile / lite). */
+  staticFill?: boolean;
 };
 
 /**
  * Intro “Arnav Deka” stroke write → solid fill, superimposed over the postcard.
  * Wider than the postcard so the sign frames the card.
  */
-export function HeroPostcardSignature({ drawProgress, postcardWidthPx }: Props) {
+export function HeroPostcardSignature({
+  drawProgress,
+  postcardWidthPx,
+  staticFill = false,
+}: Props) {
   const reduce = useReducedMotion();
+  const staticName = staticFill || !!reduce;
   const opacity = useTransform(drawProgress, [0, 0.06, 1], [0, 1, 1]);
 
   return (
     <motion.div
       className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center"
-      style={{ opacity: reduce ? 1 : opacity }}
+      style={{ opacity: staticName ? 1 : opacity }}
       aria-hidden
     >
       <svg
@@ -94,7 +101,7 @@ export function HeroPostcardSignature({ drawProgress, postcardWidthPx }: Props) 
             index={i}
             total={PATHS.length}
             progress={drawProgress}
-            reduce={reduce}
+            reduce={staticName}
           />
         ))}
       </svg>

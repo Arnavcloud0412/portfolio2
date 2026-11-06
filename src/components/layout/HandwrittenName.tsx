@@ -71,7 +71,7 @@ export function HandwrittenName({ play }: Props) {
     >
       <motion.svg
         viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`}
-        className="h-auto w-[min(70vw,32rem)] overflow-visible"
+        className="h-auto w-[min(82vw,32rem)] overflow-visible md:w-[min(70vw,32rem)]"
         initial={{ color: "#000000" }}
         animate={
           reduce

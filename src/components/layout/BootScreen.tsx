@@ -99,20 +99,26 @@ function BootCover({
         Loading the page
       </p>
 
-      <div className="absolute inset-0" aria-hidden>
-        <Lottie
-          lottieRef={lottieRef}
-          src={LOTTIE_SRC}
-          loop={false}
-          autoplay={!reduceMotion}
-          className="h-full w-full"
-          rendererSettings={{
-            preserveAspectRatio: "xMidYMid slice",
-          }}
-          subscriptions={{
-            [LottieSubscription.complete]: finishAfterHandwrite,
-          }}
-        />
+      <div className="boot-stage absolute inset-0 overflow-hidden" aria-hidden>
+        {/*
+          Lottie is 1280×720. On tall phones, cover + slight zoom crops letterbox
+          so the framed screen fills the viewport without black bars.
+        */}
+        <div className="boot-lottie absolute inset-0 flex items-center justify-center">
+          <Lottie
+            lottieRef={lottieRef}
+            src={LOTTIE_SRC}
+            loop={false}
+            autoplay={!reduceMotion}
+            className="boot-lottie__anim h-full w-full"
+            rendererSettings={{
+              preserveAspectRatio: "xMidYMid slice",
+            }}
+            subscriptions={{
+              [LottieSubscription.complete]: finishAfterHandwrite,
+            }}
+          />
+        </div>
         {/* After logo exits (~3.77s): Ananda handwriting + ~1.5s hold */}
         <HandwrittenName play={!reduceMotion} />
       </div>

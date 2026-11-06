@@ -1,6 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 
 /**
  * Topographic stage behind the postcard —
@@ -8,11 +9,13 @@ import { useReducedMotion } from "framer-motion";
  */
 export function HeroTopoBackground() {
   const reduce = useReducedMotion();
+  const mobile = useIsMobile();
+  const staticMap = !!reduce || mobile;
 
   return (
     <div
       className={`hero-topo pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black ${
-        reduce ? "hero-topo--static" : ""
+        staticMap ? "hero-topo--static" : ""
       }`}
       aria-hidden
     >

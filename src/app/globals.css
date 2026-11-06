@@ -139,6 +139,15 @@ html.lenis body {
     color: rgb(255 255 255 / 0.88);
   }
 
+  @media (max-width: 767px) {
+    .hero-bio--frost .hero-bio-tag {
+      margin-bottom: 0.55rem;
+    }
+    .hero-bio--frost .hero-bio-copy {
+      max-width: none;
+    }
+  }
+
   @media (min-width: 768px) {
     .hero-bio-copy {
       font-size: 1.015rem;
@@ -301,6 +310,29 @@ html.lenis body {
 html.boot-lock,
 html.boot-lock body {
   overflow: hidden;
+}
+
+/* Intro Lottie — fill viewport; zoom on tall phones so 16:9 art has no letterbox */
+.boot-lottie__anim,
+.boot-lottie__anim svg,
+.boot-lottie__anim canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .boot-lottie__anim {
+    transform: scale(1.42);
+    transform-origin: center center;
+    will-change: transform;
+  }
+}
+
+@media (max-width: 767px) and (min-aspect-ratio: 3/4) {
+  .boot-lottie__anim {
+    transform: scale(1.22);
+  }
 }
 
 .hero-shell {
@@ -867,6 +899,24 @@ html.boot-lock body {
   }
   .hero-fog-drift {
     animation: none;
+  }
+}
+
+/* Mobile lite — drop water ripple / sheen / fog drift cost */
+@media (max-width: 767px) {
+  .hero-water-mirror {
+    filter: none;
+    opacity: 0.55;
+    transform: none;
+  }
+  .hero-water-sheen {
+    display: none;
+  }
+  .hero-fog-drift {
+    animation: none;
+  }
+  .hero-water-texture {
+    opacity: 0.65;
   }
 }
 

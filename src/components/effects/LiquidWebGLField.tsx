@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 import { cappedDpr, shouldDrawFrame } from "@/lib/webgl-perf";
 
 const VERT = `
@@ -91,10 +92,12 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
 export function LiquidWebGLField({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
+  const mobile = useIsMobile();
+  const staticFx = !!reduce || mobile;
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || reduce) return;
+    if (!canvas || staticFx) return;
 
     const gl = canvas.getContext("webgl", {
       alpha: false,
@@ -195,9 +198,9 @@ export function LiquidWebGLField({ className = "" }: { className?: string }) {
       gl.deleteShader(fs);
       gl.deleteBuffer(buf);
     };
-  }, [reduce]);
+  }, [staticFx]);
 
-  if (reduce) {
+  if (staticFx) {
     return (
       <div
         className={`pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_60%_40%,rgba(207,255,0,0.12),transparent_55%),radial-gradient(ellipse_50%_50%_at_20%_70%,rgba(120,60,255,0.1),transparent_50%)] ${className}`}

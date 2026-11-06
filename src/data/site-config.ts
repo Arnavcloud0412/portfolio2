@@ -17,7 +17,7 @@ export const siteConfig = {
     { label: "Instagram", href: "https://www.instagram.com/arnavdeka7/" },
   ],
   nav: [
-    { label: "Info", href: "#log" },
+    { label: "Home", href: "#hero" },
     { label: "Work", href: "#work" },
     { label: "Story", href: "#timeline" },
     { label: "Toolbox", href: "#skills" },

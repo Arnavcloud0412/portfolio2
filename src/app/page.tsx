@@ -13,15 +13,14 @@ export default function HomePage() {
     <>
       <HeroSection />
 
-      {/* Card 1 — Quick Info rises over the pinned postcard */}
+      {/* Sheets rise over the pinned hero — mobile hero is ~200vh (~2 scrolls). */}
       <div className="rise-sheet relative z-20 -mt-[100svh]">
-        <div className="relative z-0 h-[200vh]">
+        <div className="relative z-0 h-[200vh] max-md:h-[140vh]">
           <div className="sticky top-0 z-0 min-h-[100svh]">
             <QuickInfoSection />
           </div>
         </div>
 
-        {/* Card 2 — Work (and the rest) rises over Quick Info */}
         <div className="rise-sheet relative z-30 -mt-[100svh]">
           <WorkSection />
 

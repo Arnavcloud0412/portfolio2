@@ -5,13 +5,14 @@ import { useEffect } from "react";
 import { usePageReady } from "@/components/layout/page-ready";
 import { registerLenis } from "@/lib/scroll";
 
-/** Inertial, eased wheel scrolling. Skipped for visitors who prefer reduced motion. */
+/** Desktop-only inertial scroll. Skipped on mobile and reduced-motion. */
 export function SmoothScroll() {
   const ready = usePageReady();
 
   useEffect(() => {
     if (!ready) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.15,
