@@ -73,23 +73,23 @@ export function TimelineSection() {
           <Particles
             className="h-full w-full"
             particleColors={["#cfff00", "#e8ff66", "#f3f3ef", "#a3b84a"]}
-            particleCount={340}
-            particleSpread={8.5}
-            speed={0.09}
-            particleBaseSize={82}
-            sizeRandomness={0.95}
-            cameraDistance={19}
+            particleCount={220}
+            particleSpread={9}
+            speed={0.08}
+            particleBaseSize={74}
+            sizeRandomness={0.85}
+            cameraDistance={20}
             alphaParticles
-            glow={0.65}
-            twinkle={0.42}
-            depthOfField={0.2}
+            glow={0.55}
+            twinkle={0.35}
+            depthOfField={0.18}
             connections={false}
             moveParticlesOnHover={false}
             clickBurst={false}
             disableRotation={false}
             drift="none"
             intro={false}
-            opacity={1}
+            opacity={0.9}
             pixelRatio={1}
           />
         </div>

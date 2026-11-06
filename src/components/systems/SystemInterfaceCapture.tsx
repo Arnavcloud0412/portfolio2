@@ -1,6 +1,7 @@
 "use client";
 
 import { TapedPhoto } from "@/components/zine/TapedPhoto";
+import { systemImageSrc } from "@/components/ui/SystemImagePreview";
 
 export function SystemInterfaceCapture({
   id,
@@ -14,7 +15,7 @@ export function SystemInterfaceCapture({
   return (
     <div>
       <TapedPhoto
-        src={`/project-images/${id}.png`}
+        src={systemImageSrc(id)}
         alt={`${title} interface`}
         rotate={-1.5}
         aspect="aspect-[16/10]"

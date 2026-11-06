@@ -10,6 +10,7 @@ import {
   useTransform,
 } from "framer-motion";
 import Topography from "@/components/effects/Topography";
+import { systemImageSrc } from "@/components/ui/SystemImagePreview";
 import { getSystemPath, type SystemDetail } from "@/data/systems";
 
 type Props = {
@@ -134,8 +135,8 @@ function GalleryFieldBg() {
         trail={0}
         markers="none"
         glitch={0}
-        intro
-        dpr={1.25}
+        intro={false}
+        dpr={1}
         className="absolute inset-0 h-full w-full"
       />
     </div>
@@ -170,7 +171,7 @@ function GalleryCard({
           </div>
         ) : (
           <Image
-            src={`/project-images/${system.id}.png`}
+            src={systemImageSrc(system.id)}
             alt=""
             fill
             sizes="(max-width: 768px) 78vw, 26rem"

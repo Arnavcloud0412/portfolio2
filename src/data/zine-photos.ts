@@ -5,13 +5,13 @@
 export const zinePhotos = {
   /** Grainy black-and-white photo along the bottom of the hero. */
   hero: {
-    src: "/project-images/004.png",
+    src: "/project-images/004.webp",
     alt: "Aerial beach photograph",
     objectPosition: "center 40%",
   },
   /** Grainy black-and-white photo taped beside the trajectory timeline. */
   trajectory: {
-    src: "/project-images/004.png",
+    src: "/project-images/004.webp",
     alt: "Aerial beach photograph",
     objectPosition: "center 70%",
   },

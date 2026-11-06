@@ -26,7 +26,7 @@ function ArchiveCard({ system, index }: { system: SystemDetail; index: number })
           </div>
         ) : (
           <Image
-            src={`/project-images/${system.id}.png`}
+            src={`/project-images/${system.id}.webp`}
             alt=""
             fill
             sizes="(max-width: 768px) 78vw, 26rem"

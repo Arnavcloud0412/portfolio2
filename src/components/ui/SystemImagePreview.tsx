@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { Tape } from "@/components/zine/Tape";
 
 export function systemImageSrc(id: string) {
-  return `/project-images/${id}.png`;
+  // Prefer WebP (compressed pipeline); PNG remains as fallback via onError callers if needed.
+  return `/project-images/${id}.webp`;
 }
 
 export function useSystemImage(id: string) {
