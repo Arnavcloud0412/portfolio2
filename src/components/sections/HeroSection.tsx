@@ -12,7 +12,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePageReady } from "@/components/layout/page-ready";
 import { HeroPostcardSignature } from "@/components/sections/HeroPostcardSignature";
 import { HeroTopoBackground } from "@/components/sections/HeroTopoBackground";
-import { Magnet } from "@/components/zine/Magnet";
 import { siteConfig } from "@/data/site";
 import { useIsMobile } from "@/hooks/useMediaQuery";
 import { HERO_EASE, heroMotion } from "@/lib/hero-motion";
@@ -188,21 +187,24 @@ export function HeroSection() {
             </svg>
           ) : null}
 
-          {/* Backdrop atmosphere */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 z-0"
-            aria-hidden
-            {...scenic(heroMotion.backdropDelayS, heroMotion.backdropDurationS, 64)}
-          >
-            <Image
-              src="/mountain-peak.png"
-              alt=""
-              fill
-              priority
+          {/*
+            LCP backdrop — plain <img> + static WebP (no opacity fade, no /_next/image).
+            Starting this at opacity 0 delayed LCP until boot exit + entrance animation.
+          */}
+          <div className="pointer-events-none absolute inset-0 z-0" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/mountain-peak.webp"
+              srcSet="/mountain-peak-mobile.webp 900w, /mountain-peak.webp 1600w"
               sizes="100vw"
-              className="object-cover object-center"
+              alt=""
+              width={1600}
+              height={901}
+              decoding="async"
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
-          </motion.div>
+          </div>
 
           {/* Lower-half water disturbance */}
           <motion.div
@@ -211,19 +213,30 @@ export function HeroSection() {
             {...scenic(heroMotion.backdropDelayS + 0.08, heroMotion.backdropDurationS, 48)}
           >
             <div className="hero-water-mirror absolute inset-x-0 bottom-0 h-[100svh] w-full">
-              <Image
-                src="/mountain-peak.png"
-                alt=""
-                fill
-                sizes="100vw"
-                className="object-cover object-center"
-              />
+              {/* Reuse same bitmap via CSS — skip a second network fetch on mobile */}
+              {!mobile ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src="/mountain-peak.webp"
+                  alt=""
+                  width={1600}
+                  height={901}
+                  decoding="async"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+              ) : (
+                <div
+                  className="absolute inset-0 bg-[url('/mountain-peak-mobile.webp')] bg-cover bg-center"
+                  aria-hidden
+                />
+              )}
               <motion.div
                 className="hero-mountain-cutout absolute bottom-[42%] left-1/2 h-[min(34vh,16rem)] w-[min(92vw,66rem)] -translate-x-1/2 md:bottom-[38%] md:h-[min(52vh,33rem)] md:w-[min(86vw,66rem)]"
                 {...scenic(heroMotion.mountainDelayS, heroMotion.mountainDurationS, 72)}
               >
                 <Image
-                  src="/mountain-only.png"
+                  src="/mountain-only.webp"
                   alt=""
                   fill
                   sizes="(max-width: 768px) 92vw, 66rem"
@@ -257,11 +270,11 @@ export function HeroSection() {
             {...scenic(heroMotion.mountainDelayS, heroMotion.mountainDurationS, 72)}
           >
             <Image
-              src="/mountain-only.png"
+              src="/mountain-only.webp"
               alt=""
               fill
-              priority
               sizes="(max-width: 768px) 92vw, 66rem"
+              quality={70}
               className="object-contain object-bottom opacity-100"
             />
           </motion.div>
@@ -313,61 +326,40 @@ export function HeroSection() {
             }`}
           >
             <motion.div
-              className={`absolute inset-x-4 bottom-[8.5rem] z-30 flex justify-center md:inset-x-auto md:bottom-40 md:left-10 md:w-[24rem] md:justify-start lg:left-16 xl:left-20 ${
+              className={`absolute inset-x-4 bottom-[8.5rem] z-30 flex justify-center md:inset-x-8 md:bottom-[7.5rem] lg:inset-x-12 xl:inset-x-16 ${
                 fogPaused ? "pointer-events-none" : "pointer-events-auto"
               }`}
               {...enter(heroMotion.uiDelayS, 14)}
             >
-              <div className="flex w-full max-w-[22rem] gap-0 md:gap-2.5">
-                <span
-                  className="mt-1 hidden w-px shrink-0 self-stretch bg-[#cfff00]/80 md:block"
-                  aria-hidden
-                />
-                <div className="hero-bio hero-bio--frost min-w-0 w-full rounded-2xl border border-white/18 bg-white/[0.08] px-4 py-4 text-center shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-md backdrop-saturate-150 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-0 md:text-left md:shadow-none md:backdrop-blur-none md:backdrop-saturate-100">
-                  <p className="hero-bio-tag">[ {siteConfig.tagline} ]</p>
-                  <p className="hero-bio-copy mx-auto max-w-[18.5rem] text-[0.8125rem] leading-snug sm:max-w-[22rem] sm:text-[0.9375rem] sm:leading-[1.65] md:mx-0">
-                    I build software people <em className="hero-bio-em">actually use</em> — platforms
-                    for events, colleges and govtech.
-                    <span className="hidden sm:inline">
-                      {" "}
-                      Mostly written after midnight, always shipped before the deadline.
-                    </span>
-                  </p>
+              <div className="hero-bio hero-bio--frost w-full max-w-[24rem] rounded-xl border border-white/10 bg-black/35 px-4 py-2.5 text-center backdrop-blur-sm md:max-w-[32rem] md:px-7 md:py-3.5">
+                <p className="hero-bio-tag">[ {siteConfig.tagline} ]</p>
+                <p className="hero-bio-copy mx-auto max-w-none text-[0.8125rem] leading-snug text-white/80 sm:text-[0.9375rem] sm:leading-[1.55] md:text-[0.98rem] md:leading-[1.55]">
+                  I build software people <em className="hero-bio-em">actually use</em> — platforms
+                  for events, colleges and govtech.
+                  <span className="hidden sm:inline">
+                    {" "}
+                    Mostly written after midnight, always shipped before the deadline.
+                  </span>
+                </p>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5 md:mt-6 md:justify-start md:gap-3">
-                    {mobile ? (
-                      <button
-                        type="button"
-                        onClick={() => scrollToId("work")}
-                        className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#cfff00] px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.16em] text-black uppercase shadow-[0_0_0_1px_rgba(207,255,0,0.35),0_8px_24px_rgba(207,255,0,0.22)] active:scale-[0.98] sm:flex-none"
-                      >
-                        See my work
-                        <span aria-hidden className="text-sm leading-none">
-                          ↗
-                        </span>
-                      </button>
-                    ) : (
-                      <Magnet>
-                        <button
-                          type="button"
-                          onClick={() => scrollToId("work")}
-                          className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#cfff00] px-5 py-3 font-mono text-[11px] font-medium tracking-[0.14em] text-black uppercase transition-transform hover:scale-[1.02] md:px-6 md:py-3.5 md:text-xs"
-                        >
-                          See my work
-                          <span className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                            ↗
-                          </span>
-                        </button>
-                      </Magnet>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => scrollToId("contact")}
-                      className="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-white/35 bg-white/10 px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-sm transition-colors hover:border-[#cfff00] hover:bg-[#cfff00]/10 hover:text-[#cfff00] active:scale-[0.98] sm:flex-none md:border-white/45 md:bg-transparent md:px-5 md:py-3 md:text-[11px] md:font-medium md:tracking-[0.14em] md:backdrop-blur-none md:py-3.5 md:text-xs"
-                    >
-                      Say hi
-                    </button>
-                  </div>
+                <div className="mt-3 flex flex-col items-stretch gap-2 sm:mt-3.5 sm:flex-row sm:items-center sm:justify-center sm:gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => scrollToId("work")}
+                    className="hero-cta hero-cta--primary group inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#cfff00] px-5 py-2 font-mono text-[10px] font-medium tracking-[0.14em] text-black uppercase md:min-h-10 md:px-6 md:text-[11px]"
+                  >
+                    See my work
+                    <span aria-hidden className="leading-none">
+                      ↗
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToId("contact")}
+                    className="hero-cta hero-cta--ghost inline-flex min-h-9 cursor-pointer items-center justify-center rounded-full border border-white/25 px-5 py-2 font-mono text-[10px] font-medium tracking-[0.14em] text-white/85 uppercase md:min-h-10 md:px-6 md:text-[11px]"
+                  >
+                    Say hi
+                  </button>
                 </div>
               </div>
             </motion.div>

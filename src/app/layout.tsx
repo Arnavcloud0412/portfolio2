@@ -58,10 +58,15 @@ export default function RootLayout({
     >
       <head>
         <JsonLd />
-        <link rel="preload" as="image" href={stickerAssetSrc()} />
-        <link rel="preload" as="image" href="/mountain-peak.png" />
-        <link rel="preload" as="image" href="/mountain-only.png" />
-        <link rel="preload" as="image" href="/mountain-base-mist-overlay.png" />
+        {/* LCP candidate — static WebP, not /_next/image (avoids optimizer round-trip). */}
+        <link
+          rel="preload"
+          as="image"
+          type="image/webp"
+          href="/mountain-peak-mobile.webp"
+          imageSrcSet="/mountain-peak-mobile.webp 900w, /mountain-peak.webp 1600w"
+          imageSizes="100vw"
+        />
       </head>
       {/* Extensions such as Grammarly inject attributes on body before hydration. */}
       <body suppressHydrationWarning>

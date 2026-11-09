@@ -139,13 +139,12 @@ html.lenis body {
     color: rgb(255 255 255 / 0.88);
   }
 
-  @media (max-width: 767px) {
-    .hero-bio--frost .hero-bio-tag {
-      margin-bottom: 0.55rem;
-    }
-    .hero-bio--frost .hero-bio-copy {
-      max-width: none;
-    }
+  .hero-bio--frost .hero-bio-tag {
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-bio--frost .hero-bio-copy {
+    max-width: none;
   }
 
   @media (min-width: 768px) {
@@ -153,12 +152,31 @@ html.lenis body {
       font-size: 1.015rem;
       line-height: 1.7;
     }
+    .hero-bio--frost .hero-bio-tag {
+      margin-bottom: 0.5rem;
+    }
   }
 
   .hero-bio-em {
     font-style: normal;
     font-weight: 600;
     color: #cfff00;
+  }
+
+  .hero-cta {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .hero-cta--primary:hover {
+    background-color: #d8ff33;
+  }
+
+  .hero-cta--ghost:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff;
   }
 
   /* About / bio body type */

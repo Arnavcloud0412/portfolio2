@@ -12,7 +12,8 @@ import { heroMotion } from "@/lib/hero-motion";
 import { stickerAssetSrc } from "@/lib/sticker-asset";
 import { setScrollLocked } from "@/lib/scroll";
 
-const CRITICAL_IMAGES = [stickerAssetSrc(), "/mountain-peak.png", "/mountain-only.png"];
+// Prefetch the LCP hero WebP during boot — stickers / cutouts can warm after.
+const CRITICAL_IMAGES = ["/mountain-peak.webp", "/mountain-peak-mobile.webp"];
 const LOTTIE_SRC = "/loading-animation.json?v=6";
 
 /** Lottie ~6.4s + handwriting hold; ceiling if complete never fires. */
