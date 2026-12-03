@@ -241,6 +241,20 @@ export const systemHighlights: Record<string, SystemHighlight> = {
       { title: "Brand", detail: "Student Life × Pillai University." },
     ],
   },
+  "017": {
+    headline: "Official HackCelestial 3.0 — built for festival-scale traffic.",
+    metrics: [
+      { value: "500K+", label: "Views & impressions" },
+      { value: "Official", label: "Tech Alegria site" },
+      { value: "Register", label: "Primary conversion path" },
+    ],
+    modules: [
+      { title: "Tracks", detail: "Hospitality, travel, and hackathon lanes surfaced clearly." },
+      { title: "Schedule", detail: "Timeline and organiser info in one scroll." },
+      { title: "Alliance", detail: "Partners and sponsors without burying the CTA." },
+      { title: "Campaign", detail: "Neon landing tuned for mobile share and sign-up." },
+    ],
+  },
 };
 
 export function getSystemHighlight(id: string): SystemHighlight | undefined {

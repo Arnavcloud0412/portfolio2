@@ -212,6 +212,28 @@ export const allSystems: SystemDetail[] = [
     scope: "Soch Alegria - event operations",
   },
   {
+    id: "017",
+    title: "HackCelestial 3.0",
+    tags: ["TECH ALEGRIA", "HACKATHON"],
+    year: "2026",
+    description:
+      "The official website for Tech Alegria — HackCelestial 3.0: a high-traffic event surface for tracks, schedule, partners, and registrations, built to carry 500K+ views and impressions during the campaign window.",
+    summary: [
+      "HackCelestial 3.0 is the public home for Pillai's flagship Tech Alegria hackathon — neon-forward event branding, clear tracks and schedule, and a direct registration path tuned for mobile traffic.",
+      "Designed as a campaign landing system, not a one-off poster page: organiser sections, alliance blocks, and FAQs stay scannable while CTA density stays high for conversion during the drive-up.",
+      "Shipped for real festival-scale attention — 500,000+ views and impressions across the promotion and event window.",
+    ],
+    technologies: {
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      backend: ["Next.js APIs"],
+      data: [],
+      infra: ["Vercel", "Edge CDN"],
+    },
+    diagram: "event",
+    status: "Production · Official event site",
+    scope: "Tech Alegria · HackCelestial 3.0",
+  },
+  {
     id: "012",
     title: "Chhaafa Fashion Studio",
     tags: ["FASHION", "EDITORIAL WEB"],
